@@ -1,0 +1,28 @@
+  h  q   n   literal set R   my recursion   check.cpp k_states   same set   max S(D)   max edge offset   edges with offset < 4 followed
+  4  8  18             136            136                  136   True              7                 7                              679   ok
+  4  9  18              66             66                   66   True              6                 7                              431   ok
+  4 10  18              70             70                   70   True              7                 7                              378   ok
+  4 11  18              34             34                   34   True              7                 7                              160   ok
+  4 12  18             126            126                  126   True              7                 7                              624   ok
+  4 13  18              35             35                   35   True              7                 7                              185   ok
+  4 14  18              43             43                   43   True              7                 7                              225   ok
+  4 15  18              65             65                   65   True              6                 7                              376   ok
+  4  0  35            5779           5779                 5779   True              7                15                            72028   ok
+  4  1  34            5567           5567                 5567   True              7                15                            72198   ok
+  4  2  37             496            496                  496   True              7                15                             8413   ok
+  4  3  39           10718          10718                10718   True              7                15                           136266   ok
+  8  4  29              78             78                   78   True              9                15                              912   ok
+  8  5  29             114            114                  114   True              9                15                             1304   ok
+  8  6  29             444            444                  444   True              9                15                             5044   ok
+  8  7  29             573            573                  573   True              9                15                             6197   ok
+  8 12  29             260            260                  260   True              9                15                             3282   ok
+  8 13  29             473            473                  473   True              9                15                             5337   ok
+  8 14  29             502            502                  502   True              9                15                             5612   ok
+  8 15  29             671            671                  671   True              9                15                             6768   ok
+  8  0  39            1610           1610                 1610   True              9                15                            29720   ok
+  8  1  28             189            189                  189   True              3                11                             2490   ok
+  8  2  56          159073         159073               159073   True              7                15                          3743299   ok
+  8  3  45             836            836                  836   True             10                15                            17538   ok
+totals: literal set 187958, my recursion 187958, check.cpp k_states 187958
+item 4 over the literal sets: largest S(D) = 10, largest edge offset = 15 (both must be below 16)
+ALL 24 TREES AGREE: True

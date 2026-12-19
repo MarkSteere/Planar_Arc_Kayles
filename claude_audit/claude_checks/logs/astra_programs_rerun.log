@@ -1,0 +1,32 @@
+Rerun of Astra's five programs, unchanged, in a copy of the package folder (20 December 2026, g++ 13, Python 3.13.18)
+
+$ g++ -std=c++17 -O3 check.cpp -o check && ./check < arms.txt > checked.out
+real	0m28.948s
+  output identical to checked.txt (1521 bytes)
+$ g++ -std=c++17 -O3 check_rooted.cpp -o check_rooted && ./check_rooted < arms.txt > rooted.out
+real	0m1.881s
+  output identical to rooted.txt (2577 bytes)
+$ python3 build.py --self-test > build_checks.out
+  exit 0
+  output identical to build_checks.txt (366 bytes)
+$ PYTHONPATH=. python3 rotation.py > rotations.out      (PYTHONPATH is needed here because this machine sets PYTHONSAFEPATH=1)
+  exit 0
+  output identical to rotations.txt (320 bytes)
+$ python3 check_appendix.py
+  The printed appendix reproduces all 24 rows exactly.
+  exit 0
+
+sha256 of the files as received (none was changed):
+240d8886803e8c7a43ec45dcd7cdab9a1baf96c49c12f7d700ba03d3eaa185dc  For_Claude.md
+6ea9cfba7c2bc0b5ff577b2e15343139b392564dd0eb9c398ba2548ac5f8b4e9  Planar_Arc_Kayles.pdf
+d8280cf116e5b1f6a96b376d5feacbafc000b817b74300e4ea3b14dcc16d190f  Planar_Arc_Kayles.tex
+c2eeae5b764eff42267cd36f608460afffb099a925db4521a06c40f9167a6918  arms.txt
+472cb5a95517b9fb0a804f2abef8b7d7cc2dd3b43bd52c8f2b18991dda21bddf  build.py
+ea09c32d26cb1e6953b7b894d5e5819f694aefbd20661f2929ece7a3094c31a6  build_checks.txt
+da01c53a1705d454c25559b46197f24a41b363fa0ba96a15406da8f9cf630407  check.cpp
+6d3b3b41840f459bbc5af63b49f0dee1686755920fe9827e264175c307054bf7  check_appendix.py
+890d7a269b6d8b2ac231e624853d69045b8fb1d13e61c921e009950e2fdfdcef  check_rooted.cpp
+c83a93fd37b223cd25f846c128700ae00ad0adb084da9abff7c59b9f94402c4e  checked.txt
+acdfba93826c4154d56ff835a5265bd342484f84062a8a4acef99ad313bb70a9  rooted.txt
+902d06956b7773f4ae08b5d84e07c131f2158f9afea36c333bffbfbef18d3a90  rotation.py
+c4d9d21d9d81f3deb6f708b3460b9f2b88323bdb23895991022f5c8ac9b425f8  rotations.txt

@@ -1,0 +1,25 @@
+options examined: every edge of the core
+one arc                              start label 4  Geography value 1  walks 12  regular positions checked   29  failures so far 0  [   40 s]
+path of 3                            start label 4  Geography value 0  walks 12  regular positions checked   39  failures so far 0  [  112 s]
+reachable 2-cycle (Astra's sample)   start label 4  Geography value 0  walks 12  regular positions checked   34  failures so far 0  [  172 s]
+fork                                 start label 4  Geography value 1  walks 12  regular positions checked   49  failures so far 0  [  369 s]
+token vertex with value 2            start label 4  Geography value 0  walks 12  regular positions checked   79  failures so far 0  [  867 s]
+diamond                              start label 4  Geography value 1  walks 12  regular positions checked   71  failures so far 0  [ 1273 s]
+    ... with 0 damaged entrance-only sites             206
+    ... with 0 entrance-only sites                     188
+    ... with 1 damaged entrance-only sites             79
+    ... with 1 entrance-only sites                     91
+    ... with 2 damaged entrance-only sites             16
+    ... with 2 entrance-only sites                     21
+    ... with 3 entrance-only sites                     1
+    ... with g = 0                                     260
+    ... with g = 1                                     35
+    ... with g = 2                                     6
+    options answered by a reply at a touched site      176817
+    options examined                                   197462
+    options that are regular                           20645
+    regular positions checked                          301
+    restricted moves played before the random part     93
+    smaller targets checked                            1099
+    walks                                              72
+failures: 0

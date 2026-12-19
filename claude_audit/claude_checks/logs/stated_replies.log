@@ -1,0 +1,16 @@
+stated replies played:
+    P1 early move from a full site into a full site                                         16
+    P2 full site, another exit-only site present: entrance spoke of a private copy          64
+    P2 full site, another exit-only site present: entrance spoke of a shared copy           32
+    P2 full site: entrance spoke of a private copy                                          64
+    P2 full site: entrance spoke of a shared copy                                           32
+    P3 exit-only site: edge of an intact tree                                             2660
+    P3 full site, another exit-only site present: edge of an intact tree                  4100
+    P3 full site: edge of an intact tree                                                  4100
+    P3 start site: edge of an intact tree                                                 2660
+    P4 clean entrance-only site: edge of an intact tree                                    665
+    P4 entrance-only site with a missing copy: edge of an intact tree                     7980
+    P4 entrance-only site with a remnant: edge of an intact tree                        125567
+    P5 entrance-only site with a remnant: edge of the remnant, offset >= 4                3192
+entrance-only sites with a remnant used: 392
+failures: 0

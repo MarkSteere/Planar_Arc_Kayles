@@ -1,0 +1,28 @@
+options examined: every edge of the core
+one arc                              start label 8  Geography value 1  walks 12  regular positions checked   36  failures so far 0  [   46 s]
+path of 3                            start label 8  Geography value 0  walks 12  regular positions checked   38  failures so far 0  [  161 s]
+reachable 2-cycle (Astra's sample)   start label 8  Geography value 0  walks 12  regular positions checked   30  failures so far 0  [  203 s]
+fork                                 start label 8  Geography value 1  walks 12  regular positions checked   57  failures so far 0  [  298 s]
+token vertex with value 2            start label 8  Geography value 0  walks 12  regular positions checked   94  failures so far 0  [ 1197 s]
+diamond                              start label 8  Geography value 1  walks 12  regular positions checked  101  failures so far 0  [ 2025 s]
+    ... with 0 damaged entrance-only sites             224
+    ... with 0 entrance-only sites                     182
+    ... with 1 damaged entrance-only sites             97
+    ... with 1 entrance-only sites                     120
+    ... with 2 damaged entrance-only sites             24
+    ... with 2 entrance-only sites                     39
+    ... with 3 damaged entrance-only sites             8
+    ... with 3 entrance-only sites                     11
+    ... with 4 damaged entrance-only sites             3
+    ... with 4 entrance-only sites                     4
+    ... with g = 0                                     309
+    ... with g = 1                                     42
+    ... with g = 2                                     5
+    options answered by a reply at a touched site      251409
+    options examined                                   292542
+    options that are regular                           41133
+    regular positions checked                          356
+    restricted moves played before the random part     77
+    smaller targets checked                            1558
+    walks                                              72
+failures: 0

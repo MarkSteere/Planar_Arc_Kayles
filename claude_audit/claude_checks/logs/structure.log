@@ -1,0 +1,3 @@
+sources tested: 104 (4 of Astra, all valid sources with 2-4 vertices, 40 random with 5-9 vertices)
+{'cases': 208, 'simple': 208, 'connected': 208, 'planar': 208, 'deg50': 208, 'degen2': 208, 'count': 208, 'postdeg': 208, 'same_as_astra': 208, 'maxdeg': 50, 'maxN': 10967}
+problems: 0

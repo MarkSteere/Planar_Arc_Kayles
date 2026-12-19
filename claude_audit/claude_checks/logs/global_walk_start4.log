@@ -1,0 +1,27 @@
+one arc                              start label 4  Geography value 1  walks 40  regular positions checked   99  failures so far 0  [    8 s]
+path of 3                            start label 4  Geography value 0  walks 40  regular positions checked  124  failures so far 0  [   24 s]
+reachable 2-cycle (Astra's sample)   start label 4  Geography value 0  walks 40  regular positions checked  120  failures so far 0  [   43 s]
+fork                                 start label 4  Geography value 1  walks 40  regular positions checked  174  failures so far 0  [   87 s]
+token vertex with value 2            start label 4  Geography value 0  walks 40  regular positions checked  298  failures so far 0  [  214 s]
+diamond                              start label 4  Geography value 1  walks 40  regular positions checked  267  failures so far 0  [  313 s]
+    ... with 0 damaged entrance-only sites             721
+    ... with 0 entrance-only sites                     626
+    ... with 1 damaged entrance-only sites             295
+    ... with 1 entrance-only sites                     348
+    ... with 2 damaged entrance-only sites             61
+    ... with 2 entrance-only sites                     91
+    ... with 3 damaged entrance-only sites             5
+    ... with 3 entrance-only sites                     15
+    ... with 4 entrance-only sites                     2
+    ... with g = 0                                     958
+    ... with g = 1                                     111
+    ... with g = 2                                     13
+    edges of intact copies not sampled                 635566
+    options answered by a reply at a touched site      73325
+    options examined                                   126181
+    options that are regular                           52856
+    regular positions checked                          1082
+    restricted moves played before the random part     296
+    smaller targets checked                            4434
+    walks                                              240
+failures: 0

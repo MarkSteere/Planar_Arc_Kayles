@@ -1,0 +1,87 @@
+STEP 1  24 trees rebuilt from page 9: 665 edges, 32 exit marks
+        identical to arms.txt: True
+        label 4 : start site 579 vertices, other site 1156
+        label 8 : start site 801 vertices, other site 1730
+STEP 2  tree lemma [   18 s]
+        h  q   n S(T) edges marks labelled_D finite  full  maxS(D) maxEdgeOffset maxRootOffset
+        4  0  35   8    34     4      5779    5603   176       7        15           15   OK
+        4  1  34   8    33     4      5567    5519    48       7        15           15   OK
+        4  2  37   8    36     4       496     365   131       7        15           15   OK
+        4  3  39   8    38     4     10718   10440   278       7        15           15   OK
+        4  8  18   8    17     0       136     136     0       7         7            7   OK
+        4  9  18   8    17     0        66      66     0       6         7            7   OK
+        4 10  18   8    17     0        70      68     2       7         7            6   OK
+        4 11  18   8    17     0        34      34     0       7         7            7   OK
+        4 12  18   8    17     0       126     126     0       7         7            7   OK
+        4 13  18   8    17     0        35      35     0       7         7            7   OK
+        4 14  18   8    17     0        43      42     1       7         7            7   OK
+        4 15  18   8    17     0        65      64     1       6         7            7   OK
+        8  0  39   4    38     4      1610    1599    11       9        15           14   OK
+        8  1  28   4    27     4       189     187     2       3        11           11   OK
+        8  2  56   4    55     4    159073  151986  7087       7        15           16   OK
+        8  3  45   4    44     4       836     836     0      10        15           11   OK
+        8  4  29   4    28     0        78      78     0       9        15            9   OK
+        8  5  29   4    28     0       114     114     0       9        15            9   OK
+        8  6  29   4    28     0       444     444     0       9        15           11   OK
+        8  7  29   4    28     0       573     573     0       9        15           14   OK
+        8 12  29   4    28     0       260     260     0       9        15           15   OK
+        8 13  29   4    28     0       473     473     0       9        15           14   OK
+        8 14  29   4    28     0       502     502     0       9        15           13   OK
+        8 15  29   4    28     0       671     671     0       9        15           12   OK
+        all 24 trees pass: True | labelled remnants 187958 = finite 180221 + full 7737
+STEP 3  every move inside every finite remnant [   20 s]
+        finite remnants                                                        180221
+        edges                                                                  5286218
+        edges with offset >= 4 (reply: an entrance spoke of another copy)      1239552
+        edges with offset < 4 and finite child (regular, different value)      3969506
+        edges with offset < 4 and full child (reply inside the child)          77160
+        spokes to x                                                            180221
+        smaller block members that must be reachable                           279712
+        failures                                                               0
+STEP 3b positions right after an edge of the remnant with offset >= 4 [   34 s]
+        edges with offset >= 4                                                         1239552
+        regular, new value in another block than the old one                           561046
+        x removed, the copy becomes a missing copy (regular)                           58498
+        x-component is an examined remnant with a finite label (regular)               502548
+        x-component not an examined remnant with a finite label (not regular)          678506
+STEP 4a full, exit-only, start and clean entrance-only sites, both labels [   56 s]
+        options                                       4309
+        options needing a reply                       3412
+        regular options                               897
+        reply ends at 0 by spoke                      1362
+        reply ends at A by spoke                      1690
+        reply ends at B by spoke                      360
+        smaller targets checked                       12
+        failures: 0
+STEP 4b external edges [   56 s]
+        external options                              1680
+        external regular, change outside 0-3          1674
+        external reply at v ends (A,0)                2
+        restricted moves                              4
+        failures: 0
+STEP 4c entrance-only sites with a missing copy or a remnant: 560 states (classes per label: {4: 132, 8: 79} ) [  521 s]
+        options                                       197489
+        options needing a reply                       182335
+        regular options                               15154
+        reply ends at 0 by spoke                      182268
+        reply ends at A by edge                       67
+        smaller targets checked                       6553
+        smaller targets outside the block, reached by moves outside the remnant 5492
+        failures: 0
+STEP 5a Grundy values of sub-forests, core against plain brute force: 1844 compared, 0 disagree [  522 s]
+STEP 5b A and B with one shared copy (8,1)                      vertices 30  raw graph  3  simulator  3  OK | 300 random games:  2128 positions compared, 0 differ [  525 s]
+STEP 5b B alone with one shared copy (8,1)                      vertices 29  raw graph  2  simulator  2  OK | 300 random games:  1612 positions compared, 0 differ [  527 s]
+STEP 5b A and B with one shared copy (4,1)                      vertices 36  raw graph  0  simulator  0  OK | 300 random games:  2179 positions compared, 0 differ [  551 s]
+STEP 5b A with entrance-only copies (4,8) and (4,13)            vertices 37  raw graph  1  simulator  1  OK | 300 random games:  1804 positions compared, 0 differ [  552 s]
+STEP 5b A with two equal entrance-only copies (4,9)             vertices 37  raw graph  0  simulator  0  OK | 300 random games:  1782 positions compared, 0 differ [  552 s]
+STEP 5b B with two equal exit-only copies (4,12)                vertices 37  raw graph  0  simulator  0  OK | 300 random games:  1773 positions compared, 0 differ [  554 s]
+STEP 5b A and B with entrance-only (4,9) and exit-only (4,12)   vertices 38  raw graph  7  simulator  7  OK | 300 random games:  2001 positions compared, 0 differ [  555 s]
+STEP 6  label 4: the graph of the one-vertex source has 579 vertices and 602 edges [  555 s]
+        start site alone (one-vertex source)   predicted 0 | first moves up to symmetry 301 | values when the first move empties the site [8, 9, 10, 11, 12, 13, 14, 15] | first moves with a reply to exactly 0: 277 | unanswered 0 | EXACT
+        exit-only site alone                   predicted 0 | first moves up to symmetry 301 | values when the first move empties the site [8, 9, 10, 11, 12, 13, 14, 15] | first moves with a reply to exactly 0: 277 | unanswered 0 | EXACT
+        clean entrance-only site alone         predicted 4 | first moves up to symmetry 289 | values when the first move empties the site [0, 1, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15] | first moves with a reply to exactly 4: 277 | unanswered 0 | EXACT
+STEP 6  label 8: the graph of the one-vertex source has 801 vertices and 824 edges [  556 s]
+        start site alone (one-vertex source)   predicted 0 | first moves up to symmetry 412 | values when the first move empties the site [4, 5, 6, 7, 12, 13, 14, 15] | first moves with a reply to exactly 0: 388 | unanswered 0 | EXACT
+        exit-only site alone                   predicted 0 | first moves up to symmetry 412 | values when the first move empties the site [4, 5, 6, 7, 12, 13, 14, 15] | first moves with a reply to exactly 0: 388 | unanswered 0 | EXACT
+        clean entrance-only site alone         predicted 8 | first moves up to symmetry 400 | values when the first move empties the site [0, 1, 2, 3, 4, 5, 6, 7, 12, 13, 14, 15] | first moves with a reply to exactly 8: 388 | unanswered 0 | EXACT
+TOTAL FAILURES: 0

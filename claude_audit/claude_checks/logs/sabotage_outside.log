@@ -1,0 +1,5 @@
+real counts: 4 private, 2 shared                               states  180245  failing states       0  {}
+2 private copies per index (parity kept)                       states  180245  failing states    2574  {'code 3': 27}
+3 private copies per index (parity broken)                     states  180245  failing states       0  {}
+6 private copies per index (parity kept, larger reserve)       states  180245  failing states       0  {}
+1 shared copy per index (parity broken)                        states  180245  failing states  170133  {'code 4': 16}

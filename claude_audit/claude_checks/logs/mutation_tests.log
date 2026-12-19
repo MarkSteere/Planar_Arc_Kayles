@@ -1,0 +1,31 @@
+0 unchanged construction, label 4                                  options  19665  failures     0  as expected
+0 unchanged construction, label 8                                  options  27462  failures     0  as expected
+1 entrance mark x of tree (4,8) moved from 13 to 12                options  19360  failures  2003  as expected
+      first failure: ('full', ('edge', 'S', 0, 34359738367, 4, 5), 'no reply restores the value', {'A': [0, 1, 3, 4, 5, 6, 7, 8, 10, 11, 12]})
+         59  entrance-only with remnant: a smaller target is not reached
+       1754  entrance-only with remnant: no reply restores the value
+        190  full: no reply restores the value
+       1608  of the failing moves at entrance-only sites with a remnant are in an intact copy of another kind or index
+        146  of the failing moves at entrance-only sites with a remnant are in an intact copy of the same kind and index as the damaged copy
+2 exit mark y3 of shared tree (4,0) moved from 6 to 5              options  19665  failures     2  as expected
+      first failure: ('full', ('spoke', 'S', 0, 34359738367, 'Ax'), 'no reply restores the value', {'0': [0, 1, 2, 8, 9, 10, 11, 12, 13, 14, 15]})
+          2  full: no reply restores the value
+3 one edge of tree (8,6) changed                                   options  27462  failures   179  as expected
+      first failure: ('full', ('edge', 'E', 6, 536870911, 12, 13), 'no reply restores the value', {'B': [4, 5, 6, 7, 12, 13, 14, 15], 'A': [4, 5, 6, 7, 12, 13, 14, 15]})
+          2  entrance-only clean: regular option with the old value
+        162  entrance-only with remnant: no reply restores the value
+          3  exit-only: no reply restores the value
+         12  full: no reply restores the value
+        147  of the failing moves at entrance-only sites with a remnant are in an intact copy of another kind or index
+         15  of the failing moves at entrance-only sites with a remnant are in an intact copy of the same kind and index as the damaged copy
+4 no exit-only tree of index 9 at label 4                          options  19611  failures   188  as expected
+      first failure: ('full', ('edge', 'S', 0, 34359738367, 4, 5), 'no reply restores the value', {'A': [0, 1, 2, 4, 5, 6, 7, 8, 10, 11, 12]})
+        188  full: no reply restores the value
+5 only 1 shared copy per index, label 4                            options  18940  failures     7  as expected
+      first failure: (('entrance-only with remnant', 'S', 1), 'lower targets', 'values below c=12 not reached: [9]')
+          7  entrance-only with remnant: a smaller target is not reached
+6 only 2 entrance-only copies per index, label 4 (informational)   options  19665  failures    85  informational
+      first failure: (('entrance-only with remnant', 'E', 8), ('edge', 'E', 8, 262143, 0, 3), 'no reply restores the value', {'0': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15]})
+         85  entrance-only with remnant: no reply restores the value
+         85  of the failing moves at entrance-only sites with a remnant are in an intact copy of the same kind and index as the damaged copy
+mutation tests behave as expected: True

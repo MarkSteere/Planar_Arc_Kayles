@@ -1,0 +1,58 @@
+  h  q damaged copy      states    spokes        edges  stated reply  other reply   targets  failures
+  4  8 private  remnant      136      1632        37672         37672            0      1564         0
+  4  8 private  missing        1        12          277           277            0        12         0
+  4  9 private  remnant       66       792        18282         18282            0       756         0
+  4  9 private  missing        1        12          277           277            0        12         0
+  4 10 private  remnant       68       816        18836         18836            0       764         0
+  4 10 private  missing        1        12          277           277            0        12         0
+  4 11 private  remnant       34       408         9418          9418            0       372         0
+  4 11 private  missing        1        12          277           277            0        12         0
+  4 12 private  remnant      126      1512        34902         34902            0      1448         0
+  4 12 private  missing        1        12          277           277            0        12         0
+  4 13 private  remnant       35       420         9695          9695            0       384         0
+  4 13 private  missing        1        12          277           277            0        12         0
+  4 14 private  remnant       42       504        11634         11634            0       464         0
+  4 14 private  missing        1        12          277           277            0        12         0
+  4 15 private  remnant       64       768        17728         17728            0       732         0
+  4 15 private  missing        1        12          277           277            0        12         0
+  4  0 shared   remnant     5603     67236      1552031       1552031            0     61620         0
+  4  0 shared   missing        1        12          277           277            0        12         0
+  4  1 shared   remnant     5519     66228      1528763       1528763            0     62988         0
+  4  1 shared   missing        1        12          277           277            0        12         0
+  4  2 shared   remnant      365      4380       101105        101105            0      4188         0
+  4  2 shared   missing        1        12          277           277            0        12         0
+  4  3 shared   remnant    10440    125280      2891880       2891880            0    108716         0
+  4  3 shared   missing        1        12          277           277            0        12         0
+  8  4 private  remnant       78       936        30264         30264            0       888         0
+  8  4 private  missing        1        12          388           388            0        12         0
+  8  5 private  remnant      114      1368        44232         44232            0      1320         0
+  8  5 private  missing        1        12          388           388            0        12         0
+  8  6 private  remnant      444      5328       172272        172272            0      5280         0
+  8  6 private  missing        1        12          388           388            0        12         0
+  8  7 private  remnant      573      6876       222324        222324            0      6828         0
+  8  7 private  missing        1        12          388           388            0        12         0
+  8 12 private  remnant      260      3120       100880        100880            0      3104         0
+  8 12 private  missing        1        12          388           388            0        12         0
+  8 13 private  remnant      473      5676       183524        183524            0      5636         0
+  8 13 private  missing        1        12          388           388            0        12         0
+  8 14 private  remnant      502      6024       194776        194776            0      5984         0
+  8 14 private  missing        1        12          388           388            0        12         0
+  8 15 private  remnant      671      8052       260348        260348            0      8012         0
+  8 15 private  missing        1        12          388           388            0        12         0
+  8  0 shared   remnant     1599     19188       620412        620412            0     19172         0
+  8  0 shared   missing        1        12          388           388            0        12         0
+  8  1 shared   remnant      187      2244        72556         72556            0      2244         0
+  8  1 shared   missing        1        12          388           388            0        12         0
+  8  2 shared   remnant   151986   1823832     58970568      58970568            0   1823420         0
+  8  2 shared   missing        1        12          388           388            0        12         0
+  8  3 shared   remnant      836     10032       324368        324368            0      9968         0
+  8  3 shared   missing        1        12          388           388            0        12         0
+remnants with a finite label in the label lists: 180221 | states tested: 180245 (= remnants + 24 missing-copy states: True )
+    states                                                                             180245
+    spokes of intact copies (the site empties, other value)                            2162940
+    edges of intact copies                                                             67436450
+    ... answered by the reply the draft states (an intact private entrance-only copy)  67436450
+    ... answered only by another reply                                                 0
+    smaller targets outside the block of c                                             2136140
+    failures                                                                           0
+[19 s]
