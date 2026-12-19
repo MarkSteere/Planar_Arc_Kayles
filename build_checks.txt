@@ -1,0 +1,11 @@
+case h(s) N M max_degree
+singleton 4 579 602 48
+singleton 8 801 824 48
+one-arc 4 2309 2363 49
+one-arc 8 1957 2011 49
+reachable-2-cycle 4 3465 3551 49
+reachable-2-cycle 8 3687 3773 49
+split-merge 4 9237 9447 50
+split-merge 8 9459 9669 50
+All 8 passed. Counts, simplicity, external edges, terminal degrees,
+maximum degree <= 50, connectivity and 2-degeneracy checked.

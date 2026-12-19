@@ -1,0 +1,25 @@
+h=4 q=8 n=18 SG=8 edges=17 y=0 k_states=136 sg_states=225 OK
+h=4 q=9 n=18 SG=8 edges=17 y=0 k_states=66 sg_states=295 OK
+h=4 q=10 n=18 SG=8 edges=17 y=0 k_states=70 sg_states=225 OK
+h=4 q=11 n=18 SG=8 edges=17 y=0 k_states=34 sg_states=225 OK
+h=4 q=12 n=18 SG=8 edges=17 y=0 k_states=126 sg_states=225 OK
+h=4 q=13 n=18 SG=8 edges=17 y=0 k_states=35 sg_states=265 OK
+h=4 q=14 n=18 SG=8 edges=17 y=0 k_states=43 sg_states=225 OK
+h=4 q=15 n=18 SG=8 edges=17 y=0 k_states=65 sg_states=225 OK
+h=4 q=0 n=35 SG=8 edges=34 y=4 k_states=5779 sg_states=34176 OK
+h=4 q=1 n=34 SG=8 edges=33 y=4 k_states=5567 sg_states=23141 OK
+h=4 q=2 n=37 SG=8 edges=36 y=4 k_states=496 sg_states=8270 OK
+h=4 q=3 n=39 SG=8 edges=38 y=4 k_states=10718 sg_states=76707 OK
+h=8 q=4 n=29 SG=4 edges=28 y=0 k_states=78 sg_states=849 OK
+h=8 q=5 n=29 SG=4 edges=28 y=0 k_states=114 sg_states=1335 OK
+h=8 q=6 n=29 SG=4 edges=28 y=0 k_states=444 sg_states=849 OK
+h=8 q=7 n=29 SG=4 edges=28 y=0 k_states=573 sg_states=849 OK
+h=8 q=12 n=29 SG=4 edges=28 y=0 k_states=260 sg_states=849 OK
+h=8 q=13 n=29 SG=4 edges=28 y=0 k_states=473 sg_states=849 OK
+h=8 q=14 n=29 SG=4 edges=28 y=0 k_states=502 sg_states=849 OK
+h=8 q=15 n=29 SG=4 edges=28 y=0 k_states=671 sg_states=1150 OK
+h=8 q=0 n=39 SG=4 edges=38 y=4 k_states=1610 sg_states=24904 OK
+h=8 q=1 n=28 SG=4 edges=27 y=4 k_states=189 sg_states=2416 OK
+h=8 q=2 n=56 SG=4 edges=55 y=4 k_states=159073 sg_states=2253480 OK
+h=8 q=3 n=45 SG=4 edges=44 y=4 k_states=836 sg_states=16042 OK
+All 24 rooted trees passed.

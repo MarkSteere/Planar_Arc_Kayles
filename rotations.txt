@@ -1,0 +1,10 @@
+case h(s) vertices edges faces Euler_characteristic
+singleton 4 579 602 25 2
+singleton 8 801 824 25 2
+one-arc 4 2309 2363 56 2
+one-arc 8 1957 2011 56 2
+reachable-2-cycle 4 3465 3551 88 2
+reachable-2-cycle 8 3687 3773 88 2
+split-merge 4 9237 9447 212 2
+split-merge 8 9459 9669 212 2
+All 8 rotation systems give a sphere.

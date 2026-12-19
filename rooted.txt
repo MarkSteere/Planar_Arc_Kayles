@@ -1,0 +1,25 @@
+h=4 q=8 n=18 SG=8 rooted_types=128 k_types=108 max_residual_edge_offset=7 max_residual_root_offset=7 OK
+h=4 q=9 n=18 SG=8 rooted_types=167 k_types=56 max_residual_edge_offset=7 max_residual_root_offset=7 OK
+h=4 q=10 n=18 SG=8 rooted_types=124 k_types=59 max_residual_edge_offset=7 max_residual_root_offset=6 OK
+h=4 q=11 n=18 SG=8 rooted_types=127 k_types=30 max_residual_edge_offset=7 max_residual_root_offset=7 OK
+h=4 q=12 n=18 SG=8 rooted_types=134 k_types=101 max_residual_edge_offset=7 max_residual_root_offset=7 OK
+h=4 q=13 n=18 SG=8 rooted_types=144 k_types=31 max_residual_edge_offset=7 max_residual_root_offset=7 OK
+h=4 q=14 n=18 SG=8 rooted_types=128 k_types=37 max_residual_edge_offset=7 max_residual_root_offset=7 OK
+h=4 q=15 n=18 SG=8 rooted_types=132 k_types=55 max_residual_edge_offset=7 max_residual_root_offset=7 OK
+h=4 q=0 n=35 SG=8 rooted_types=17865 k_types=1382 max_residual_edge_offset=15 max_residual_root_offset=15 OK
+h=4 q=1 n=34 SG=8 rooted_types=17648 k_types=1650 max_residual_edge_offset=15 max_residual_root_offset=15 OK
+h=4 q=2 n=37 SG=8 rooted_types=16405 k_types=360 max_residual_edge_offset=15 max_residual_root_offset=15 OK
+h=4 q=3 n=39 SG=8 rooted_types=48578 k_types=3387 max_residual_edge_offset=15 max_residual_root_offset=15 OK
+h=8 q=4 n=29 SG=4 rooted_types=591 k_types=60 max_residual_edge_offset=15 max_residual_root_offset=9 OK
+h=8 q=5 n=29 SG=4 rooted_types=913 k_types=87 max_residual_edge_offset=15 max_residual_root_offset=9 OK
+h=8 q=6 n=29 SG=4 rooted_types=594 k_types=324 max_residual_edge_offset=15 max_residual_root_offset=11 OK
+h=8 q=7 n=29 SG=4 rooted_types=598 k_types=423 max_residual_edge_offset=15 max_residual_root_offset=14 OK
+h=8 q=12 n=29 SG=4 rooted_types=476 k_types=151 max_residual_edge_offset=15 max_residual_root_offset=15 OK
+h=8 q=13 n=29 SG=4 rooted_types=694 k_types=406 max_residual_edge_offset=15 max_residual_root_offset=14 OK
+h=8 q=14 n=29 SG=4 rooted_types=480 k_types=289 max_residual_edge_offset=15 max_residual_root_offset=13 OK
+h=8 q=15 n=29 SG=4 rooted_types=644 k_types=391 max_residual_edge_offset=15 max_residual_root_offset=12 OK
+h=8 q=0 n=39 SG=4 rooted_types=26041 k_types=637 max_residual_edge_offset=15 max_residual_root_offset=14 OK
+h=8 q=1 n=28 SG=4 rooted_types=2191 k_types=125 max_residual_edge_offset=11 max_residual_root_offset=11 OK
+h=8 q=2 n=56 SG=4 rooted_types=378391 k_types=12577 max_residual_edge_offset=15 max_residual_root_offset=16 OK
+h=8 q=3 n=45 SG=4 rooted_types=19100 k_types=369 max_residual_edge_offset=15 max_residual_root_offset=11 OK
+All 24 rooted trees passed.

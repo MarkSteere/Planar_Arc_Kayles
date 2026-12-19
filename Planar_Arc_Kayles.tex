@@ -1,0 +1,388 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,top=0.98in,bottom=0.93in,headheight=16pt,headsep=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz,fancyhdr,microtype,xcolor,hyperref}
+\definecolor{navy}{HTML}{16364B}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{ink}{HTML}{162934}
+\definecolor{slate}{HTML}{465F70}
+\definecolor{pale}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Planar Arc Kayles},pdfauthor={Mark Steere (with AI assistance)},pdfsubject={A value-preserving reduction from directed Geography, version 1.0}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}PLANAR ARC KAYLES}
+\fancyhead[R]{\small\sffamily\color{slate}Version 1.0 \quad 20 December 2026}
+\fancyfoot[L]{\small\sffamily\color{slate}Mark Steere}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.17}
+\newcommand{\main}[2]{\noindent{\sffamily\bfseries\color{teal}\small #1}\par\vspace{1pt}{\color{navy}\sffamily\bfseries\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{teal}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\color{navy}\bfseries #1}\enspace}
+\newcommand{\boxtext}[1]{\par\vspace{3pt}\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\endgroup\par\vspace{3pt}}
+\newcommand{\sg}{\operatorname{sg}}
+\newcommand{\mex}{\operatorname{mex}}
+\newcommand{\lo}{\mathcal L}
+\newcommand{\hi}{U_h}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\bad}{\mathsf{full}}
+\newcommand{\blk}[1]{[#1]}
+\newcommand{\AB}{\mathsf{AB}}
+\newcommand{\AAa}{\mathsf{A}}
+\newcommand{\BB}{\mathsf{B}}
+\newcommand{\OO}{\varnothing}
+\newcommand{\sq}{\hfill$\square$}
+\raggedbottom
+\begin{document}\color{ink}
+{\sffamily\bfseries\fontsize{29}{33}\selectfont\color{navy}Planar Arc Kayles\par}
+{\large\sffamily\color{teal}A value-preserving reduction from directed Geography\par}
+{\sffamily Mark Steere (with AI assistance)\par}
+{\small\sffamily\color{slate}20 December 2026 \enspace$\cdot$\enspace Version 1.0\par}
+
+\boxtext{\lead{Theorem.} Deciding the winner of impartial, normal-play Arc Kayles is PSPACE-complete even on connected simple planar graphs of maximum degree at most 50 that are 2-degenerate.}
+
+In Arc Kayles, either player can choose any surviving edge of an undirected graph. Both endpoints and all incident edges disappear. The player without a move loses. Bonnet proved PSPACE-completeness for general graphs and identified planar and bounded-degree inputs as open cases [1]. The planar result of Tennenhouse and Yoshiwatari concerns edges reserved for particular players [2].
+
+\sub{Where the token goes}
+Give each Geography vertex $v$ an entrance $A_v$ and an exit $B_v$. For every directed arc $u\to v$, draw the single undirected edge $B_u A_v$. At the start $s$, omit $A_s$. On a legal route, the current vertex is the only site with just its exit left. Moving along the route deletes that exit and the next entrance.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \i/\lab in {0/$s$,1/$u$,2/$v$,3/$w$}{
+ \pgfmathsetmacro{\cx}{2.95*\i+1.6}
+ \node[above,text=navy] at (\cx,0.24) {\lab};
+ \foreach \j in {0,1}{
+ \draw[rounded corners=4pt,draw=slate!50,fill=slate!4] (\cx-0.95,-0.68-1.26*\j) rectangle (\cx+0.95,0.15-1.26*\j);
+ \foreach \k/\sym in {0/A,1/B}{
+ \pgfmathtruncatemacro{\num}{2*\i+\k}
+ \pgfmathtruncatemacro{\removed}{2*\j}
+ \ifnum\num>\removed
+ \node[draw=navy,fill=white,text=navy,circle,inner sep=2pt,minimum size=0.54cm] (p\j\num) at (\cx-0.47+0.94*\k,-0.265-1.26*\j) {\sym};
+ \fi}}}
+ \foreach \a/\b in {1/2,3/4,5/6}{\draw[navy,thick] (p0\a)--(p0\b);}
+ \foreach \a/\b in {3/4,5/6}{\draw[navy,thick] (p1\a)--(p1\b);}
+ \draw[teal,line width=2pt] (p01)--(p02);
+ \draw[teal,line width=2pt] (p13)--(p14);
+ \node[left,text=slate] at (.47,-.27){Start};
+ \node[left,text=slate] at (.47,-1.53){After $s\to u$};
+\end{tikzpicture}\par
+\begin{minipage}{0.92\textwidth}\small\color{slate}The highlighted edge follows the token. Every displayed edge is playable. Rectangles group posts at the same site. The attached trees are omitted.\end{minipage}
+\end{center}
+\sub{How to answer a premature move}
+At the start of the diagram a player can choose $B_u A_v$ immediately. That creates a second exit-only site. The opponent can consume $B_v$ using one of eight local offsets. Its effect cancels the change at $u$ and compensates for any change in the value of the route still available from $s$. Page 10 works out the numbers.
+
+This reply is the easy case. Players may also attack the local trees directly. The argument below uses a four-value calculation for the part that can remain attached after such a move. The finite checks establish the local properties of the trees. An induction on the number of remaining vertices then proves the value identity.
+
+\sub{Contributions and use of generative AI}
+{\small Mark Steere selected the problem and initiated the investigation. An OpenAI model identified by the author as GPT-6.3 Astra generated the proof. Astra also prepared the manuscript, figures and verification programs and ran the finite checks. Claude, an AI model from Anthropic, independently checked the proof by reading the 19 December manuscript and running separately written programs. Claude found no error. The scope of these checks is described on page 10.\par}
+
+\newpage
+\main{01 \quad SOURCE AND NOTATION}{The two games and their values}
+\lead{Source lemma.} We use directed vertex Geography on a weakly connected planar bipartite digraph with total degree at most three, indegree and outdegree at most two, and no arc entering the start. The token starts at the already visited $s$. Each move follows an arc to an unvisited vertex, marking it visited. Deciding the winner is PSPACE-hard.
+
+\lead{Justification.} Start with the Lichtenstein--Sipser corollary [3, p.~396], where the first move marks the designated start $s_0$. Here is the normalization from [4, Proposition 2]. Remove arcs entering $s_0$ and unreachable vertices, and merge repeated arcs. A vertex other than $s_0$ has an entrance, hence at most two exits. Replace a three-entrance sink by a separate leaf of the same color for each entrance. Arrival still ends play.
+
+If $s_0$ has three exits to $c_1,c_2,c_3$, retain the first and replace the others by $s_0\to a\to b$ with exits $b\to c_2,b\to c_3$. Both added vertices are fresh. The player taking the branch chooses its destination after a forced reply. The branch is local and its length is odd. Finally add a new leaf $s$ with sole arc $s\to s_0$. The forced first move models the original first marking. The resulting instance satisfies the degree limits, planarity and bipartition. Opposite arcs count separately. \sq
+
+\sub{Four consecutive values}
+Write $S(G)=\sg(G)$ for the Arc Kayles Grundy value. For an edge $e$, the notation $G-e$ in this note means deletion of \emph{both endpoints}. For a vertex $x$, $G-x$ means ordinary vertex deletion. Then
+\[
+ S(G)=\mex\{S(G-e):e\in E(G)\}.
+\]
+Here $\mex$ returns the least missing nonnegative integer. The empty option set gives zero. A position is losing precisely when its value is zero. Independent components combine by bitwise XOR, written $\xor$.
+
+For a nonnegative integer $r$, let $\blk{r}$ be the aligned block of four integers containing $r$. Its elements are $r\xor i$ for $i\in\lo=\{0,1,2,3\}$. Label the two color classes by $h=4$ and $h=8$. Define $\hi$ to contain the integers below 16 outside both $\lo$ and $\blk{h}$.
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Site label $h$ & Other label $z=12\xor h$ & Allowed set $\hi$ \\
+\midrule
+4 & 8 & $8,9,10,11,12,13,14,15$\\
+8 & 4 & $4,5,6,7,12,13,14,15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two facts will be used repeatedly. XOR with $h$ permutes $\hi$, as does XOR with any member of $\lo$. If $0\le d<16$ and $d\notin\lo$, then $d\xor h$ lies in $\lo\cup\hi$.
+
+\newpage
+\main{02 \quad FINITE CERTIFICATE}{What a tree must do}
+Each tree $T$ has a marked vertex $x$. A shared tree also has four distinct marks $y_0,\ldots,y_3$ different from $x$. We first define an auxiliary label for the remnant still connected to an entrance through $x$. This definition uses only Arc Kayles on forests.
+
+\sub{A label for the remaining component}
+Let $D$ be a connected tree containing $x$. For a forest $F$ define $K_h(F)$ using the following conventions. If $x$ is gone, set $K_h(F)=h\xor S(F)$. Otherwise write $F=D\sqcup R$ where $D$ contains $x$, and set $K_h(F)=k_h(D)\xor S(R)$. A special symbol $\bad$ stays $\bad$ under XOR. To define $k_h(D)$, form the set
+\[
+ M(D)=\{S(D-x)\}\ \cup\
+ \{K_h(D-e):e\in E(D),\ S(D)\xor S(D-e)<4,\ K_h(D-e)\ne\bad\}.
+\]
+Take $k_h(D)$ to be the least member of $\blk{S(D)\xor h}$ missing from $M(D)$. If none is missing, set $k_h(D)=\bad$. Recursion decreases the vertex count. Use $k_h(\OO)=h$ for the absence of an attached remnant.
+
+\boxtext{\lead{Why a full block is useful.} If a move leads to a remnant marked $\bad$, every value in that block can be attained by one more move to a finite label, or by the edge to $x$. This gives a reply without assigning a Grundy value to the intervening position.}
+
+\lead{Remnants examined.} For each marked tree $T_{h,q}$ let $\mathcal R_{h,q}$ be the least set containing the $x$-components of $T-e$ for all edges and of $T-y_j$ for all exit marks, and closed under taking the $x$-component of $D-e$ whenever $D$ is in the set and $S(D)\xor S(D-e)<4$. Take a component only when $x$ survives. Include each such remnant regardless of its label.
+
+\sub{Tree lemma}
+For each $h$ and each $q\in\lo\cup\hi$, the appendix specifies a tree $T=T_{h,q}$ with the following properties. The four rows $q\in\lo$ at each label are shared trees. We order their exit marks by the joint offset in item 3. Only the bijection onto $\lo$ matters.
+\begin{enumerate}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\item $S(T)=z$ and $z\xor S(T-x)=q$.
+\item Each internal edge $e$ has $z\xor S(T-e)\in\hi$ and $K_h(T-e)\ne\bad$.
+\item For each shared mark $y_j$, the offset $z\xor S(T-y_j)$ is in $\hi$, the label $K_h(T-y_j)$ is finite, and $z\xor S(T-x-y_j)=j$.
+\item For all connected $D$ examined in these label recursions, $S(D)<16$ and $S(D)\xor S(D-e)<16$ for every edge $e$ of $D$.
+\end{enumerate}
+\lead{Verification.} Use the two recurrences above on the explicit trees. The supplied checkers use vertex masks and rooted tree types respectively. The table has 24 rows, 665 internal edge tests and 32 exit-mark tests. The size bound in item 4 concerns only the stated recursion. A direct root deletion in row $(8,2)$ has XOR offset 16. That operation releases the entire forest, and its value simply enters $M(D)$ without truncation. \sq
+
+\newpage
+\main{03 \quad CONSTRUCTION}{Gluing the trees to the posts}
+Create the posts and external edges $B_u A_v$ from page 1. In particular there is no internal edge $A_v B_v$. At a site of label $h$, add the following disjoint copies of the specified trees, identifying no vertices. A post-to-tree edge will be called a \emph{spoke}.
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Tree type & Index & Copies per index & Spokes on each copy\\
+\midrule
+Entrance only & $q\in\hi$ & 4 & $A_v x$\\
+Exit only & $q\in\hi$ & 2 & $B_v x$\\
+Shared & $q\in\lo$ & 2 & $A_v x$ and $B_v y_j$ for all $j\in\lo$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $s$, omit the entrance-only trees and all entrance spokes. Keep the shared copies with all four exit spokes. The XOR of the tree values at each site is initially zero because every copy occurs in a pair.
+
+\sub{Which positions enter the induction?}
+Use $\AB,\BB,\AAa,\OO$ to record which posts remain at a site. Separate every tree component that has lost all links to the posts, counting its actual value by the sum rule. The attached part together with the posts and external edges is the \emph{core}. Call it regular if at most one site is $\BB$ and the following conditions hold.
+
+\lead{Both posts or exit only.} Every tree still prescribed by the remaining posts is intact. For $\BB$ this means exactly the shared and exit-only trees.
+
+\lead{Entrance only.} The entrance-only and shared copies are intact with at most one exception. In that copy only the component $D$ containing $x$ can remain attached. It must be one of the remnants examined by the tree lemma with finite label $k_h(D)$. If $x$ has disappeared, the exceptional copy is missing and $D=\OO$. We also set $D=\OO$ if no copy is exceptional. In all three cases let $P$ be the XOR of values of the \emph{intact attached} copies at this site. A missing copy is excluded from $P$.
+
+\lead{No posts.} All remaining pieces here are independent of the core.
+
+\sub{Restricted play}
+For the proof only, allow just external moves from a $\BB$ site to an $\AB$ site. The old site becomes empty and the new one becomes $\BB$. Let $g$ be the Grundy value under this restriction. It depends only on the posts and external edges. It is at most two by outdegree, and deleting an $\AAa$ site does not affect it, even in later restricted play.
+
+Initially this restricted game is exactly Geography. Every visited vertex has lost its entrance. There is one surviving exit at the token, and each unvisited vertex still has both posts. Induction on the length of the route proves the game-tree correspondence.
+
+\newpage
+\main{04 \quad VALUE IDENTITY}{What the unrestricted game is worth}
+\boxtext{\lead{Proposition.} For a regular core $C$, put $c_v=P_v\xor k_{h(v)}(D_v)$ at every entrance-only site. Then
+\[
+                  S(C)=F=g\xor\bigoplus_{v\text{ of type }\AAa} c_v .
+\]
+Every separated piece contributes its ordinary Grundy value in addition, by XOR.}
+
+We prove the proposition by strong induction on the number of vertices in the core. It holds for the empty core. Whenever a move or a pair of moves restores regularity, the new core is smaller. The induction hypothesis then evaluates it, and we include the values of all pieces detached in the meantime.
+
+\lead{Accounting convention.} At a clean site, the intact tree values together give zero. Throughout a calculation one may keep counting every unchanged tree at its value $z$, including those that just detached. A tree changed to a detached forest $R$ therefore produces the XOR change $z\xor S(R)$. If an entrance survives with remnant forest $R$, the changed term is $z\xor K_h(R)$, including the detached part of $R$. For a finite label,
+\[
+         K_h(R)=S(R)\xor h\xor\epsilon,\qquad \epsilon\in\lo .
+\]
+This is immediate from the block defining the label, even if $x$ is gone. A clean transition from $\AB$ to $\AAa$ contributes $h$.
+
+\sub{Every smaller target is attainable}
+A restricted move preserves regularity. Its source empties and its destination keeps only its exit. Intact trees that detach in these changes occur in pairs. Such moves change just the $g$ term, realize all its smaller values, and miss its old value.
+
+Now consider an $\AAa$ site with contribution $c=P\xor k_h(D)$. Removing its post has no effect on $g$. For an intact attached tree, taking the entrance spoke changes the site's total to
+\[
+                     P\xor S(D)\xor q,\qquad q\in\lo\cup\hi .
+\]
+Indeed the intact copy with value $z$ leaves $T-x$, and the previous remnant, if present, detaches. Since $P\in\{0,z\}$ and $S(D)<16$ by item 4 of the tree lemma (or $D=\OO$), XOR with $P\xor S(D)$ permutes the integers below 16. It sends the excluded block $\blk h$ to $\blk c$. Thus the displayed totals cover exactly the values below 16 outside $\blk c$. There is still a copy for each offset even if one copy is exceptional.
+
+Within $\blk{c}$, every smaller target corresponds to a smaller member of the block for $k_h(D)$, since $P$ has zero low bits. Such a member belongs to $M(D)$. Use the spoke to the surviving $x$ or the indicated internal edge with a finite child. If $D=\OO$, $h$ is the first member of its block and no such move is needed.
+
+Finally, for any $t<F$, choose a summand of $F$ with a one at the highest bit where $F$ and $t$ differ. Changing that summand $a$ to $a\xor F\xor t<a$ gives $t$. This proves the lower-target half of the mex argument.
+
+\newpage
+\main{05 \quad EXCLUDING THE TARGET}{External edges and spokes}
+It remains to show that no option has value $F$. It suffices either to compute a different value for the option or to give the opponent a reply reaching value $F$. A position cannot have the same Grundy value as one of its own options. This second argument needs induction only \emph{after} the reply.
+
+Write $\ell=g\xor g'\in\lo$. When a reply is specified, $g'$ is the restricted value \emph{after the reply}, even if the first move already leaves a regular position. Otherwise use the value after the first move. The final post pattern determines $g'$ independently of the offset chosen for the reply.
+
+\sub{External edges}
+\lead{Move into an entrance-only site.} Consuming the entrance at $v$ replaces $P_v\xor k_{h(v)}(D_v)$ by $P_v\xor S(D_v)$. Its change lies in $\blk{h(v)}$. If the source was $\AB$, it becomes $\AAa$ and contributes $h(u)$. Otherwise it empties. Regularity holds. The source and destination labels differ, so the combined change cannot be canceled by $\ell$.
+
+\lead{Move from $\AB$ into $\AB$.} An early move $B_u A_v$ leaves $\AAa$ at $u$ and $\BB$ at $v$. Reply on an exit-only tree at $v$, consuming $B_v$ with offset
+\[
+                         q=h(u)\xor\ell .
+\]
+The label $h(u)$ is the other label at $v$, so this offset is available. The new exit-only site disappears and regularity returns. The total change is $h(u)\xor q\xor\ell=0$. This also works when there was no old $\BB$ site. The remaining external case was restricted play.
+
+\sub{Spokes}
+\lead{Exit spoke.} The raw offset $d$ is in $\hi$ for both private and shared copies. At a $\BB$ site, removal of $B$ changes the value by $d\xor\ell\ne0$. At an $\AB$ site there is also the new entrance contribution $h\xor\epsilon$. The label is finite by the tree lemma for $T-y_j$, or $\epsilon=0$ for a private exit spoke. Again $d\xor h\xor\epsilon\xor\ell\ne0$.
+
+\lead{Entrance spoke at an $\AB$ site.} At a private copy, reply through an exit-only copy with offset $q\xor\ell\in\hi$. At a shared copy, reply through $B y_\ell$ in that same copy. Its joint offset is exactly $\ell$. Both replies empty the site, restore regularity and return value $F$.
+
+\lead{Entrance spoke at an $\AAa$ site.} An intact copy misses the old block as proved on the preceding page. With a remnant $D$, the spoke to its $x$ replaces $k_h(D)$ by $S(D-x)\in M(D)$, hence misses the old value. This direct deletion needs no bound on $S(D-x)$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.12cm,y=0.96cm,font=\footnotesize\sffamily,
+ dot/.style={circle,fill=navy,inner sep=1.6pt},mydot/.style={circle,fill=teal,inner sep=2.4pt}]
+\node[dot] (c) at (0,0) {};
+\node[mydot] (one) at (0,.76) {};
+\node[dot] (r) at (.98,0) {};
+\draw[navy] (one)--(c)--(r);
+\foreach \n in {1,...,8}{
+ \node[dot] (a\n) at (-.49*\n,-.12*\n) {};
+ \node[dot] (t\n) at (-.49*\n,.068*\n) {};
+}
+\draw[navy] (a8)--(c)--(t8);
+\foreach \n in {1,...,7}{\node[dot] (w\n) at (.98+.49*\n,.068*\n) {};}
+\draw[navy] (r)--(w7);
+\node[dot] (s) at (1.22,-.44) {};
+\node[dot] (ss) at (1.46,-.88) {};
+\draw[navy] (r)--(s)--(ss);
+\node[draw=teal,text=teal,circle,inner sep=2pt] (A) at (-4.82,-.96) {A};
+\node[draw=teal,text=teal,circle,inner sep=2pt] (B) at (0,2.05) {B};
+\foreach \i in {one,t7,w6,w7}{\draw[teal,line width=.85pt] (B)--(\i);}
+\draw[teal,line width=.85pt] (A)--(a8);
+\foreach \i in {a8,t7,w6,w7}{\node[mydot] at (\i) {};}
+\node[below] at (a8) {$x$};
+\node[above left] at (t7) {$y_3$};
+\node[right] at (one) {$y_2$};
+\node[below] at (w6) {$y_0$};
+\node[right] at (w7) {$y_1$};
+\end{tikzpicture}\par
+\begin{minipage}{.93\linewidth}\small\color{slate}
+The 28-vertex shared tree with $h=8$, $q=1$. The five teal edges are spokes. After $Ax$, all four edges $By_j$ remain available.\end{minipage}
+\end{center}
+\newpage
+\main{06 \quad EXCLUDING THE TARGET}{Moves within the trees}
+\lead{Intact tree at a site with an exit.} Let $d=z\xor S(T-e)\in\hi$. Reply using an untouched private exit tree at the same site. If the first move itself was in a private exit tree, two copies of each index ensure an untouched choice.
+
+At a $\BB$ site use offset $q=d\xor\ell$. At an $\AB$ site use
+\[
+                         q=d\xor h\xor\epsilon\xor\ell.
+\]
+Here $\epsilon$ is determined by the remnant after $e$ if the attacked tree attaches to $A$, and is zero otherwise. The tree lemma makes that label finite. The reply uses a different, private tree, so the remnant and the final post pattern are independent of $q$. Both offsets lie in $\hi$. In each case regularity returns and the total change is zero.
+
+\lead{Intact tree at an $\AAa$ site.} Put $k=k_h(D)$, using $D=\OO$ if appropriate. An internal move changes the tree by $d\in\hi$. Reply on a different intact entrance-only copy with offset
+\[
+                         q=d\xor k\xor S(D)\in\hi .
+\]
+At most one earlier exception and the newly hit copy are unavailable. Four copies per private entrance index suffice. All trees now detach, and $P\xor d\xor q\xor S(D)=P\xor k$. Removing this entrance leaves $g$ unchanged.
+
+\sub{An edge of the remnant itself}
+Let $D$ be nonempty, $R=D-e$ and $d=S(D)\xor S(R)$. If $d\ge4$, use another intact entrance spoke with
+\[
+                         q=k_h(D)\xor S(R).
+\]
+Since $d<16$ and $k_h(D)\xor S(D)\in\blk h$, this $q$ lies in $\lo\cup\hi$. Even a shared offset has an intact copy left. The site empties with total $P\xor q\xor S(R)=P\xor k_h(D)$. The reply also works if the first move already leaves a regular position. In that case $K_h(R)$ and $k_h(D)$ lie in different blocks since $d\ge4$.
+
+If $d<4$ and $K_h(R)$ is finite, it belongs to $M(D)$ and differs from $k_h(D)$. If $K_h(R)=\bad$, write $R=D'\sqcup W$ with $x\in D'$. The original label satisfies
+\[
+                k_h(D)\xor S(W)\ \in\ \blk{S(D')\xor h}
+\]
+because $S(D)$ and $S(R)$ have the same high bits. The entire block is in $M(D')$. Take the indicated spoke or edge with finite child. By the definition of $M(D')$, such an edge has offset below 4 in $D'$. Its surviving $x$-component therefore belongs to $\mathcal R_{h,q}$, or the copy is missing if $x$ is gone. Including $W$ gives exactly the original label. This reply restores a regular position and never changes $g$.
+
+These cases exhaust all core moves. The mex induction proves the proposition. Initially all attached trees occur in pairs and there is no $\AAa$ site, so $S(C)=g$. The construction preserves the full Grundy value of the normalized Geography instance. \sq
+
+\newpage
+\main{07 \quad STRUCTURE AND COMPLEXITY}{Why the graph is planar}
+\lead{One shared copy.} Every tree has an embedding with all vertices on one face, as can be seen by adding leaves one at a time. Draw the tree in a disk with its vertices on the boundary. In the complementary disk on the sphere add $B$ with spokes to every vertex. Keep only the four specified spokes and, temporarily, $Bx$. Choose a face at $Bx$, insert $A$ in that face with edge $Ax$, and remove $Bx$. Thus the two posts lie on a common face. The copy can be drawn in a disk with the posts on its boundary.
+
+\lead{One site.} Place the shared copies in disjoint strips running between the two posts, as in a bundle of parallel edges. The private copies need only one sector each at their post. The two posts remain accessible on the outer face. At the start only one post is needed.
+
+\lead{The whole graph.} Use a planar drawing of the Geography instance, with separate parallel curves for opposite arcs if needed. In the cyclic order at a vertex of total degree at most three, the incoming arcs form a single consecutive group and so do the outgoing arcs. Replace each vertex in a small disk by its site. Connect incoming curves to $A$ and outgoing curves to $B$, keeping their orders. Disjoint corridors along the original arcs finish the drawing. No drawing is needed as input to the constructor. \sq
+
+\sub{Size, degree and connectivity}
+Each site is connected through its shared trees. Weak connectivity of the source gives connectivity of the output. Distinct arcs give distinct post pairs and the attached trees are disjoint, so the graph is simple.
+
+At $A$ there are $4\cdot8+2\cdot4=40$ spokes. At $B$ there are $2\cdot8+2\cdot4\cdot4=48$. Each post carries at most two external edges. Tree vertices have at most one spoke each, and their degrees meet the same bound by inspection of the finite lists. To prove 2-degeneracy, successively remove leaves or isolated vertices of the remaining tree forests. Each has at most one further neighbor at a post. The final graph on the posts has maximum degree two.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Vertices in a site including its posts & $h=4$ & $h=8$\\
+\midrule
+Start & 579 & 801 \\
+Other vertex & 1,156 & 1,730\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are at most $1730n$ vertices for $n$ source vertices. The construction is linear in graph size using adjacency lists. Arc Kayles belongs to PSPACE because each move removes two vertices. A depth-first search stores only a polynomial-length branch and its remaining choices. Together with the source lemma, the finite certificate and the value identity, this proves the theorem. \sq
+
+\newpage
+\main{08 \quad APPENDIX}{The complete tree data}
+Vertices start at 0. In a parent list, entry $i$ for $1\le i<n$ gives the parent of vertex $i$. For private trees, use the following three lists. The index $x$ selects the vertex joined to the one post. Each copy is separate even when the list is reused.
+
+{\small\ttfamily
+\noindent I\ \ \ 0 1 0 3 4 3 6 7 8 9 10 11 8 13 14 15 16\par
+\noindent II\ \ 0 0 2 3 4 5 5 5 8 8 5 11 12 13 11 15 16 16 18 11 20 21 22 23 23 23 26 26\par
+\noindent III\ 0 1 2 2 4 0 6 7 8 8 10 10 8 13 14 15 13 17 18 18 20 13 22 23 24 25 25 27\par}
+
+\begin{center}
+\begin{tabular}{ccccccccc}
+\toprule
+$h=4$, index $q$ & 8&9&10&11&12&13&14&15\\
+List & I&I&I&I&I&I&I&I\\
+$x$ &13&5&15&16&3&17&1&4\\
+\midrule
+$h=8$, index $q$ &4&5&6&7&12&13&14&15\\
+List &II&III&II&II&II&II&II&III\\
+$x$ &26&28&21&20&2&12&4&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Shared trees}
+Starting at vertex 0, add the left legs in the listed order. Each leg is a fresh path of the stated length in edges starting at 0. Next add a fresh path of $b$ edges from 0 to a second center. Add the right legs at this center. Number each new vertex consecutively as it is added, moving outwards along each path. The last four columns specify the four neighbors of $B$.
+
+\begin{center}\small
+\begin{tabular}{rrllcrrrrr}
+\toprule
+$h$ & $q$ & Left legs & Right legs & $b$ & $x$ & $y_0$ & $y_1$ & $y_2$ & $y_3$\\
+\midrule
+4&0&1,2,5,6,7&4,4,4&1&26&32&18&17&6\\
+4&1&2,4,7,8&1,5,5&1&2&22&19&21&33\\
+4&2&2,5,12&1,5,10&1&36&22&24&7&25\\
+4&3&2,4,5,5,11&4,6&1&11&1&38&37&14\\
+\midrule
+8&0&3,5,10,10&2,7&1&18&19&27&22&23\\
+8&1&1,8,8&2,7&1&9&26&27&1&16\\
+8&2&6,6,8,8&3,6,6,8&4&20&9&10&7&27\\
+8&3&1,5,10&1,5,5,10&7&16&42&2&5&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Reproduction}
+The file \texttt{arms.txt} expands the tables into rows $h,q,n,x$, followed by the four $y$ marks for shared trees only, then the $n-1$ parents. Compile \texttt{check.cpp} and \texttt{check\_rooted.cpp} separately with a C++17 compiler. Each reads the same file from standard input. The package includes the programs, their outputs and the graph constructor.
+
+\newpage
+\main{09 \quad EXAMPLE AND SOURCES}{A premature move on a short route}
+Take the route $s\to u\to v\to w$ on the first page, with labels $4,8,4,8$. The restricted game has three forced moves, so $g=1$. At the start the proposed value is also 1.
+
+Suppose the first player takes the middle external edge $B_u A_v$. The entrance at $u$ remains, and both $s$ and $v$ have exits with no entrances. The position is outside the induction. The opponent now takes $B_v x$ in a private exit tree of index 9. Such a tree exists because $h(v)=4$ and $9\in U_4$.
+
+\begin{center}
+\begin{tabular}{lccccr}
+\toprule
+Position & $s$ & $u$ & $v$ & $w$ & Restricted value\\
+\midrule
+Initial & $\BB$ & $\AB$ & $\AB$ & $\AB$ & 1\\
+After the middle edge & $\BB$ & $\AAa$ & $\BB$ & $\AB$ & Outside induction\\
+After the reply & $\BB$ & $\AAa$ & $\OO$ & $\AB$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining entrance at $u$ contributes 8. The restricted game at $s$ has no move into an intact site. The exit cut contributes 9 when the detached pieces are included. The total is
+\[
+                      0\xor8\xor9=1.
+\]
+The position after the middle edge therefore has an option of value 1 and cannot itself have value 1. The same reasoning in a zero-valued position would give an actual winning reply.
+
+\sub{Scope of verification}
+The proof uses the Lichtenstein--Sipser corollary [3, p.~396]. The two supplied checkers verify the tree lemma. The structural tests trace face boundaries and check Euler's formula for eight sample builds. Claude independently verified the tree data, tested the induction on local cases and sampled whole positions, and checked 208 constructed graphs. These computations support the general arguments on pages 5--8. The proof has not been formally verified or reviewed by a human specialist.
+
+\sub{References}
+{\small
+[1] \'{E}douard Bonnet. \emph{Arc Kayles is PSPACE-complete}. \href{https://arxiv.org/abs/2609.23777}{arXiv:2609.23777}, version 2, 27 October 2026. See the open questions on page 2.
+
+[2] Craig Tennenhouse and Kanae Yoshiwatari. \emph{Planar PArcK is PSPACE-complete}. \href{https://arxiv.org/abs/2611.20138}{arXiv:2611.20138}, 15 November 2026.
+
+[3] David Lichtenstein and Michael Sipser. \emph{GO Is Polynomial-Space Hard}. Journal of the ACM 27(2), 393--401, 1980. \href{https://doi.org/10.1145/322186.322201}{doi:10.1145/322186.322201}.
+
+[4] Mark Steere. \emph{A reduction from directed Geography to planar Node Kayles}. Version 1.5, 16 December 2026. See Proposition 2 and the value argument. Related \href{https://laxarchive.org/lax-366914/}{Lax draft 366914} formalizes the earlier version, conditional on the source hardness premise.\par}
+
+\end{document}
+
