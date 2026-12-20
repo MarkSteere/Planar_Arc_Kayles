@@ -1,0 +1,159 @@
+TeX appendix reproduces all 24 marked trees.
+Rendered PDF appendix reproduces all 24 marked trees.
+Rendered PDF offsets and private lists match the trees and constructor.
+h q n remnants low high exit_offsets
+4 8 21 143 1160 207 []
+4 9 19 31 197 88 []
+4 10 19 16 67 85 []
+4 11 21 99 854 187 []
+4 12 21 24 238 41 []
+4 13 19 41 287 60 []
+4 14 21 25 238 41 []
+4 15 19 44 294 90 []
+8 4 25 133 1704 157 []
+8 5 27 257 3721 244 []
+8 6 25 233 2711 221 []
+8 7 27 475 6158 207 []
+8 12 25 260 3167 204 []
+8 13 25 132 1704 157 []
+8 14 25 502 5577 319 []
+8 15 27 829 10687 358 []
+distances 4 0 [32, 24, 18] [8, 16, 8]
+4 0 41 88 1465 583 [8, 9, 12, None]
+distances 4 1 [36, 20, 26] [18, 10, 8]
+4 1 43 46 564 476 [10, 14, None, 12]
+distances 4 2 [16, 12, 20] [8, 8, 12]
+4 2 33 143 1904 1047 [15, None, 8, 13]
+distances 4 3 [24, 24, 16] [8, 8, 8]
+4 3 40 115 1891 930 [None, 13, 8, 10]
+distances 8 0 [4, 6, 10] [10, 8, 16]
+8 0 35 2061 32450 5216 [14, 7, 6, None]
+distances 8 1 [8, 12, 4] [16, 8, 8]
+8 1 33 843 12324 1733 [13, 7, None, 5]
+distances 8 2 [4, 4, 12] [8, 8, 16]
+8 2 38 2574 40399 10623 [4, None, 6, 13]
+distances 8 3 [4, 4, 12] [8, 16, 8]
+8 3 35 614 9540 1643 [None, 5, 4, 5]
+internal edges, marks, remnants, low moves, high moves [640, 24, 9728, 139301, 24917]
+All rows passed. Every high offset survives any single forbidden private copy or shared index.
+h=4 q=8 n=21 SG=8 remnant_types=92 OK
+h=4 q=9 n=19 SG=8 remnant_types=28 OK
+h=4 q=10 n=19 SG=8 remnant_types=15 OK
+h=4 q=11 n=21 SG=8 remnant_types=70 OK
+h=4 q=12 n=21 SG=8 remnant_types=18 OK
+h=4 q=13 n=19 SG=8 remnant_types=35 OK
+h=4 q=14 n=21 SG=8 remnant_types=19 OK
+h=4 q=15 n=19 SG=8 remnant_types=40 OK
+h=8 q=4 n=25 SG=4 remnant_types=79 OK
+h=8 q=5 n=27 SG=4 remnant_types=113 OK
+h=8 q=6 n=25 SG=4 remnant_types=180 OK
+h=8 q=7 n=27 SG=4 remnant_types=217 OK
+h=8 q=12 n=25 SG=4 remnant_types=151 OK
+h=8 q=13 n=25 SG=4 remnant_types=78 OK
+h=8 q=14 n=25 SG=4 remnant_types=288 OK
+h=8 q=15 n=27 SG=4 remnant_types=364 OK
+h=4 q=0 n=41 SG=8 remnant_types=84 omitted_j=3 exit_offsets=8,9,12 OK
+h=4 q=1 n=43 SG=8 remnant_types=46 omitted_j=2 exit_offsets=10,14,12 OK
+h=4 q=2 n=33 SG=8 remnant_types=139 omitted_j=1 exit_offsets=15,8,13 OK
+h=4 q=3 n=40 SG=8 remnant_types=99 omitted_j=0 exit_offsets=13,8,10 OK
+h=8 q=0 n=35 SG=4 remnant_types=1680 omitted_j=3 exit_offsets=14,7,6 OK
+h=8 q=1 n=33 SG=4 remnant_types=689 omitted_j=2 exit_offsets=13,7,5 OK
+h=8 q=2 n=38 SG=4 remnant_types=1909 omitted_j=1 exit_offsets=4,6,13 OK
+h=8 q=3 n=35 SG=4 remnant_types=524 omitted_j=0 exit_offsets=5,4,5 OK
+h=4 t=8 exit_only=0 shared_indices=0,2,3
+h=4 t=9 exit_only=1 shared_indices=0
+h=4 t=10 exit_only=0 shared_indices=1,3
+h=4 t=11 exit_only=2 shared_indices=-
+h=4 t=12 exit_only=0 shared_indices=0,1
+h=4 t=13 exit_only=0 shared_indices=2,3
+h=4 t=14 exit_only=1 shared_indices=1
+h=4 t=15 exit_only=1 shared_indices=2
+h=4 start_size=456 other_size=937 A_spokes=32 B_spokes=30
+h=8 t=4 exit_only=0 shared_indices=2,3
+h=8 t=5 exit_only=0 shared_indices=1,3
+h=8 t=6 exit_only=0 shared_indices=0,2
+h=8 t=7 exit_only=0 shared_indices=0,1
+h=8 t=12 exit_only=2 shared_indices=-
+h=8 t=13 exit_only=0 shared_indices=1,2
+h=8 t=14 exit_only=1 shared_indices=0
+h=8 t=15 exit_only=2 shared_indices=-
+h=8 start_size=447 other_size=1066 A_spokes=32 B_spokes=30
+initial_edges=640 exit_marks=24 max_tree_vertex_degree_with_spoke=4
+remnant_types_summed_over_rows=6957 low_edges=103600 high_edges=21470
+All 24 rooted trees and all 16 exit coverage tests passed.
+Original table accepted
+Confirmed all 16 private copy counts and sets of shared indices.
+Rows reversed accepted
+Alternative valid entrance mark accepted
+Row removed rejected as expected. Failed after reading line 23. missing rows
+Row repeated rejected as expected. Failed after reading line 25. invalid or repeated (h,q) pair
+Self-parent rejected as expected. Failed after reading line 1. invalid parent
+Repeated mark rejected as expected. Failed after reading line 17. invalid or repeated exit
+Joint offsets permuted rejected as expected. Failed after reading line 17. incorrect joint offset
+Change x keeping the entry offset rejected as expected. Failed after reading line 2. forbidden remnant root offset
+Incorrect omitted slot rejected as expected. Failed after reading line 17. incorrect missing exit slot
+Second omitted slot rejected as expected. Failed after reading line 17. invalid or repeated exit
+Opposite parity with unchanged offsets rejected as expected. Failed after reading line 21. marks in different bipartition classes
+Entrance and exit at distance two rejected as expected. Failed after reading line 21. entry and exit too close
+Two exits at distance six with unchanged offsets rejected as expected. Failed after reading line 17. two exits too close
+Only one private copy left for offset 14 rejected as expected. Failed after reading line 24. insufficient coverage for h=8, t=14
+Only one shared index left for offset 13 rejected as expected. Failed after reading line 24. insufficient coverage for h=8, t=13
+direct 600
+early external 8
+internal AB 7692
+internal B 3492
+internal start 3492
+joint 48
+missing joint 16
+one loss 160
+private Ax 192
+shared index requires private 426
+singleton requires shared 110
+All intact-site checks, both ten-cycle witnesses and both four-site examples passed.
+All A sites at h = 4 {'sites': 885272209788773664000, 'options': 435236117361389260394400, 'regular': 167490057913102687932000, 'replies': 267746059448286572462400, 'low': 101366283186223387300800, 'smaller': 4622090568625545840000}
+All A sites at h = 8 {'sites': 159418945308561225924830409216000, 'options': 85837747447071435380960974836902400, 'regular': 30720794193400495726169494748582400, 'replies': 55116953253670939654791480088320000, 'low': 25769932325706030280483161301459200, 'smaller': 1439866059842802964923481980026880}
+ordered role forgotten {'sites': 5325, 'options': 2031298, 'regular': 1660913, 'replies': 370385, 'low': 160828, 'smaller': 28223}
+all pairs {'sites': 60354, 'options': 22259946, 'regular': 18604134, 'replies': 3655812, 'low': 1478767, 'smaller': 362457}
+all A sites {'sites': 159418945309446498134619182880000, 'options': 85837747447506671498322364097296800, 'regular': 30720794193567985784082597436514400, 'replies': 55116953253938685714239766660782400, 'low': 25769932325807396563669384688760000, 'smaller': 1439866059847425055492107525866880}
+Row and low-target checks passed for every combination of A-site exceptions.
+case h(s) vertices edges max_degree
+external-4 4 5528 5659 34
+external-4 8 5390 5521 34
+external-6 4 7531 7708 34
+external-6 8 7393 7570 34
+singleton 4 456 471 30
+singleton 8 447 462 30
+one-arc 4 1522 1560 33
+one-arc 8 1384 1422 33
+reachable-2-cycle 4 2459 2521 34
+reachable-2-cycle 8 2450 2512 34
+split-merge 4 6465 6619 34
+split-merge 8 6456 6610 34
+All 12 passed. Counts, simplicity, external edges, terminal degrees,
+bipartiteness, maximum degree <= 34, connectivity and 2-degeneracy checked.
+case h(s) vertices edges faces Euler_characteristic
+external-4 4 5528 5659 133 2
+external-4 8 5390 5521 133 2
+external-6 4 7531 7708 179 2
+external-6 8 7393 7570 179 2
+two-squares 4 11537 11807 272 2
+two-squares 8 11399 11669 272 2
+singleton 4 456 471 17 2
+singleton 8 447 462 17 2
+one-arc 4 1522 1560 40 2
+one-arc 8 1384 1422 40 2
+reachable-2-cycle 4 2459 2521 64 2
+reachable-2-cycle 8 2450 2512 64 2
+split-merge 4 6465 6619 156 2
+split-merge 8 6456 6610 156 2
+All 14 rotation systems give a sphere.
+All post and tree comparisons passed. {'graphs': 14, 'vertices': 70417, 'edges': 72111, 'copies': 2628}
+order inputs subdivided extended g0 g1 g2
+1 1 0 1 1 0 0
+2 2 0 2 0 2 0
+3 21 0 9 12 9 0
+4 396 36 60 96 228 72
+5 8910 570 540 4410 3600 900
+6 46560 3660 1020 14340 24180 8040
+all 55890 4266 1632 18859 28019 9012
+Every final source has an indegree-two vertex and the original Grundy value.

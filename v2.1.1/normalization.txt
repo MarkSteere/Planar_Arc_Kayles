@@ -1,0 +1,19 @@
+The forced first mark on an isolated start wins. A previsited isolated start loses.
+n  simple_graphs  all_graphs  starts  normalized_outputs
+1 1 1 1 1
+2 4 10 20 20
+3 34 76 228 228
+4 606 1818 7272 7280
+5 12966 36666 183330 186210
+Graphs with no repeated directed arc: 13611
+Graphs including repeated arcs: 38571
+Graph and start pairs: 190851
+  with opposite arcs: 69318
+  with repeated arcs: 123486
+  with a three-entrance sink split: 80
+  with a three-exit start replaced: 1444
+  using both transformations: 20
+  first player wins: 94498
+  second player wins: 96353
+Normalized outputs checked, all choices of retained exit: 193739
+All winner comparisons and structural checks passed.

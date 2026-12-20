@@ -1,0 +1,7 @@
+six 6 8
+two squares 8 12
+reachable square 5 7
+split-merge 7 7
+sources 112 requiring subdivisions 12
+outputs 224 degree 34 184 girth exactly 10 224 largest order 11537
+All expanded graph checks passed.

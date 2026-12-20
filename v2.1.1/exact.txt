@@ -1,0 +1,9 @@
+order inputs subdivided extended g0 g1 g2
+1 1 0 1 1 0 0
+2 2 0 2 0 2 0
+3 21 0 9 12 9 0
+4 396 36 60 96 228 72
+5 8910 570 540 4410 3600 900
+6 46560 3660 1020 14340 24180 8040
+all 55890 4266 1632 18859 28019 9012
+Every final source has an indegree-two vertex and the original Grundy value.

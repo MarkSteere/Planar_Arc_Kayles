@@ -1,0 +1,482 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,top=0.98in,bottom=0.93in,headheight=16pt,headsep=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz,fancyhdr,microtype,xcolor,hyperref}
+\definecolor{navy}{HTML}{16364B}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{ink}{HTML}{162934}
+\definecolor{slate}{HTML}{465F70}
+\definecolor{pale}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Planar Bipartite Arc Kayles},pdfauthor={Mark Steere (with AI assistance)},pdfsubject={A value-preserving reduction with girth ten and maximum degree 34, version 2.1.1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}PLANAR BIPARTITE ARC KAYLES}
+\fancyhead[R]{\small\sffamily\color{slate}Version 2.1.1 \quad 20 December 2026}
+\fancyfoot[L]{\small\sffamily\color{slate}Mark Steere}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.17}
+\newcommand{\main}[2]{\noindent{\sffamily\bfseries\color{teal}\small #1}\par\vspace{1pt}{\color{navy}\sffamily\bfseries\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{teal}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\color{navy}\bfseries #1}\enspace}
+\newcommand{\boxtext}[1]{\par\vspace{3pt}\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\endgroup\par\vspace{3pt}}
+\newcommand{\sg}{\operatorname{sg}}
+\newcommand{\mex}{\operatorname{mex}}
+\newcommand{\lo}{\mathcal L}
+\newcommand{\hi}{U_h}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\mcR}{\mathcal R}
+\newcommand{\blk}[1]{[#1]}
+\newcommand{\AB}{\mathsf{AB}}
+\newcommand{\AAa}{\mathsf{A}}
+\newcommand{\BB}{\mathsf{B}}
+\newcommand{\OO}{\varnothing}
+\newcommand{\sq}{\hfill$\square$}
+\raggedbottom
+\begin{document}\color{ink}
+{\sffamily\bfseries\fontsize{29}{33}\selectfont\color{navy}Planar Bipartite Arc Kayles\par}
+{\large\sffamily\color{teal}A value-preserving reduction with girth ten and maximum degree 34\par}
+{\sffamily Mark Steere (with AI assistance)\par}
+{\small\sffamily\color{slate}20 December 2026 \enspace$\cdot$\enspace Version 2.1.1\par}
+
+\boxtext{\lead{Theorem.} Deciding the winner of impartial, normal-play Arc Kayles is PSPACE-complete on connected simple planar bipartite graphs of girth at least ten, maximum degree at most 34 and degeneracy at most two. The result also holds with all three bounds attained simultaneously.}
+
+In Arc Kayles, either player can choose any surviving edge of an undirected graph. Both endpoints and all incident edges disappear. The player without a move loses. Bonnet proved PSPACE-completeness for general graphs and identified planar and bounded-degree inputs as open cases [1]. The planar result of Tennenhouse and Yoshiwatari concerns edges reserved for particular players [2].
+
+\sub{Where the token goes}
+Give each Geography vertex $v$ an entrance $A_v$ and an exit $B_v$. For every directed arc $u\to v$, draw the undirected edge $B_u A_v$. At the start $s$, omit $A_s$. When play follows the token, the current vertex is the only site with just its exit left. Moving along the route deletes that exit and the next entrance.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \i/\lab in {0/$s$,1/$u$,2/$v$,3/$w$}{
+ \pgfmathsetmacro{\cx}{2.95*\i+1.6}
+ \node[above,text=navy] at (\cx,0.24) {\lab};
+ \foreach \j in {0,1}{
+ \draw[rounded corners=4pt,draw=slate!50,fill=slate!4] (\cx-0.95,-0.68-1.26*\j) rectangle (\cx+0.95,0.15-1.26*\j);
+ \foreach \k/\sym in {0/A,1/B}{
+ \pgfmathtruncatemacro{\num}{2*\i+\k}
+ \pgfmathtruncatemacro{\removed}{2*\j}
+ \ifnum\num>\removed
+ \ifodd\i\def\myfill{teal!15}\else\def\myfill{white}\fi
+ \node[draw=navy,fill=\myfill,text=navy,circle,inner sep=2pt,minimum size=0.54cm] (p\j\num) at (\cx-0.47+0.94*\k,-0.265-1.26*\j) {\sym};
+ \fi}}}
+ \foreach \a/\b in {1/2,3/4,5/6}{\draw[navy,thick] (p0\a)--(p0\b);}
+ \foreach \a/\b in {3/4,5/6}{\draw[navy,thick] (p1\a)--(p1\b);}
+ \draw[teal,line width=2pt] (p01)--(p02);
+ \draw[teal,line width=2pt] (p13)--(p14);
+ \node[left,text=slate] at (.47,-.27){Start};
+ \node[left,text=slate] at (.47,-1.53){After $s\to u$};
+\end{tikzpicture}\par
+\begin{minipage}{0.92\textwidth}\small\color{slate}The highlighted edge follows the token. All displayed edges are playable. Posts at the same site have the same color. The attached trees are omitted.\end{minipage}
+\end{center}
+\sub{Why the extra moves matter}
+The first player could take the middle edge $B_u A_v$ out of order. That leaves two exits without entrances. A tree at $v$ lets the opponent answer at $B_v$ and restore the old game value. Page 12 shows the calculation.
+
+For regular positions (page 5), the proof combines the value of the forest left by deleting the posts with the value of a restricted game on the posts. A third term accounts for entrances that have lost their exits.
+
+Girth is the length of a shortest cycle. To obtain girth ten we break cycles among the posts before attaching the trees, then place the attachment points far enough apart within each tree.
+
+\sub{Contributions}
+{\small Mark Steere selected the problem and initiated the investigation. An OpenAI model identified by the author as GPT-6.3 Astra generated the proof, wrote the paper and produced checks. Claude checked the bipartite draft and the girth-ten supplement of 20 December 2026 with separately written programs and found no error. This paper strengthens the degree-50 result in [5].\par}
+
+\newpage
+\main{01 \quad SOURCE AND NOTATION}{The two games and their values}
+\lead{Source lemma.} We use directed vertex Geography on a weakly connected planar bipartite digraph with no repeated arcs, total degree at most three, indegree and outdegree at most two, and no arc entering the start. Count opposite arcs separately toward total degree. The token starts at the already visited $s$. Each move follows an arc to an unvisited vertex, marking it visited. Deciding the winner is PSPACE-hard.
+
+\lead{Justification.} In Lichtenstein and Sipser [3, Definition 3, p.~394, and Corollary, p.~396], the first move marks $s_0$. The separate hardness proof [6] uses this convention and counts total degree as indegree plus outdegree. We normalize as in [4, Proposition 2]. Delete arcs entering $s_0$ and unreachable vertices, and merge repeated arcs. Each other vertex has an entrance, hence at most two exits. Split a three-entrance sink into three leaves of its color, one per entrance. Arrival still ends play.
+
+If $s_0$ has exits to $c_1,c_2,c_3$, retain the first and replace the others by $s_0\to a\to b$ with exits $b\to c_2,b\to c_3$. Both new vertices are fresh. The branch is available only on the first departure, so both targets are unvisited. After a forced reply the same player chooses the destination. The two extra moves preserve whose turn follows arrival. The grouped arcs are consecutive in cyclic order. Add a new leaf $s$ with sole arc $s\to s_0$. This forced move models the original first marking. The resulting instance satisfies all the source conditions. Call it the \emph{normalized source}. \sq
+
+\sub{Four consecutive values}
+Write $S(G)=\sg(G)$ for the Arc Kayles Grundy value. For an edge $e$, the notation $G-e$ here means deletion of \emph{both endpoints}. For a vertex $x$, $G-x$ means ordinary vertex deletion. Then
+\[
+ S(G)=\mex\{S(G-e):e\in E(G)\}.
+\]
+Here $\mex$ returns the least missing nonnegative integer. The empty option set gives zero. A position is losing precisely when its value is zero. By the Sprague--Grundy sum rule, independent games combine by bitwise XOR, written $\xor$.
+
+For a nonnegative integer $r$, let $\blk{r}$ be the aligned block of four integers containing $r$. Its elements are $r\xor i$ for $i\in\lo=\{0,1,2,3\}$. Label the two color classes by $h=4$ and $h=8$. Define $\hi$ to contain the integers below 16 outside both $\lo$ and $\blk{h}$.
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Site label $h$ & Other label $z=12\xor h$ & Allowed set $\hi$ \\
+\midrule
+4 & 8 & $8,9,10,11,12,13,14,15$\\
+8 & 4 & $4,5,6,7,12,13,14,15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two facts will be used repeatedly. XOR with $h$ permutes $\hi$, as does XOR with any member of $\lo$. If $0\le d<16$ and $d\notin\lo$, then $d\xor h$ lies in $\lo\cup\hi$.
+
+
+An \emph{offset} is the XOR of two values, before and after a change. Offsets along a sequence of changes combine by XOR. We call an offset \emph{low} if it belongs to $\lo$.
+
+\newpage
+\main{02 \quad PREPARING THE SOURCE}{Breaking cycles among the posts}
+The external edges on page 1 may form short cycles. We remove these cycles before attaching trees. The next lemma explains which arcs we can subdivide while keeping the initial Grundy value.
+
+\lead{Lemma.} In directed vertex Geography with a previsited start, replacing $u\to v$ by $u\to a\to b\to v$ with fresh $a,b$ preserves the winner. If $v$ has outdegree at most one, the initial Grundy value is also preserved.
+
+\begin{center}
+\begin{tikzpicture}[v/.style={circle,draw=navy,thick,fill=white,minimum size=22pt,inner sep=1pt},aux/.style={v,fill=pale,draw=teal},ar/.style={->,>=stealth,thick,color=navy}]
+\node[v] (l) at (0,0) {$u$};
+\node[v] (r) at (1.7,0) {$v$};
+\draw[ar] (l)--(r);
+\node[slate] at (3.0,0) {$\Longrightarrow$};
+\node[v] (u) at (4.3,0) {$u$};
+\node[aux] (a) at (6,0) {$a$};
+\node[aux] (b) at (7.7,0) {$b$};
+\node[v] (v) at (9.4,0) {$v$};
+\draw[ar] (u)--(a);
+\draw[ar] (a)--(b);
+\draw[ar] (b)--(v);
+\end{tikzpicture}
+\end{center}
+\lead{Proof.} Compare histories at original vertices, expanding each use of the old arc to a full traversal of the chain. The chain can be entered only from $u$, which the token visits at most once. At $u$ with $v$ unvisited, the extra two moves are forced, leaving the same player to move upon arrival at $v$. If $v$ has already been visited, entering the chain loses. The opponent plays $a\to b$, leaving the initiator stuck. This extra losing option cannot change the winner. Backward induction therefore gives equal outcomes at corresponding histories.
+
+For the stronger claim, stop the comparison at the first arrival at $v$ by any route. There the two games have the same outcome and each offers at most one move. Their values lie in $\{0,1\}$ and so agree. Before this boundary the head $v$ is unvisited. On the replaced branch the extra two singleton mex operations fix both 0 and 1. The other branches agree by backward induction, including branches that end without reaching $v$. This proves equality at the root. \sq
+
+\sub{Applying the lemma to external cycles}
+Before attaching trees, form the undirected graph on posts with edges $B_u A_v$ for the source arcs $u\to v$. Its maximum degree is two, so every cycle is a component. Select any one edge per cycle. Each selected head has indegree two, hence outdegree at most one. Apply the lemma successively to the corresponding source arcs. Original degrees stay fixed, and each replacement preserves planarity, bipartiteness and the source bounds.
+
+Each of the three new external edges has an endpoint of external degree one. All old cycles have been broken, so the external graph is a forest. A source vertex can supply at most one degree-two post. Accordingly $k$ cycles use at least $4k$ distinct source vertices. For $n$ normalized vertices we obtain $N=n+2k\le 3n/2$ sites.
+
+\boxtext{\lead{Why the outdegree matters.} Take a previsited start 0 and arcs $0\to1$, $0\to2$, $1\to3$, $1\to4$, $3\to2$. The two initial options have values 2 and 0. Replacing $0\to1$ by a path of length three changes them to 1 and 0, raising the initial value from 1 to 2. Here vertex 1 has two exits.}
+
+The selected subdivisions give the \emph{prepared source}. We build the Arc Kayles graph on its sites. The Grundy value of this source equals that of the normalized one.
+
+\newpage
+\main{03 \quad FINITE CERTIFICATE}{Three exit marks per shared tree}
+At label $h$, use one marked tree $T=T_{h,q}$ for every index $q\in\lo\cup U_h$. These are exactly the integers from 0 through 15 outside $\blk h$. Each tree has a mark $x$. When $q\in\lo$ there are also three marks $y_j$, one for each $j\in\lo$ \emph{except} $q\xor3$. Call each $y_j$ an exit mark. All marks in a tree are distinct. Page 11 specifies the 24 trees.
+
+\sub{Which remnants are tested?}
+After a cut, keep the connected component containing $x$ if $x$ survives. Call it the $x$-component. The set $\mcR_{h,q}$ is the smallest set closed under the following rules.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item Include every $x$-component of $T-e$ for an edge $e$ of $T$ and of $T-y_j$ for an exit mark.
+\item For each $D\in\mcR_{h,q}$ and edge $e$ of $D$ with $S(D)\xor S(D-e)<4$, include the $x$-component of $D-e$ if it exists.
+\end{enumerate}
+Here $S(D-e)$ counts the \emph{entire} remaining forest, including pieces cut away from $x$.
+
+\sub{Tree lemma}
+With $z=12\xor h$, the following statements hold for the listed trees.
+\begin{enumerate}
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\item $S(T)=z$ and $z\xor S(T-x)=q$. All marks lie in one bipartition class of $T$.
+\item For every internal edge $e$ of $T$, the offset $z\xor S(T-e)$ belongs to $U_h$.
+\item For each exit mark, $t_j=z\xor S(T-y_j)\in U_h$ and $z\xor S(T-x-y_j)=j$.
+\item For every $D\in\mcR_{h,q}$, $S(D)<16$, $S(D)\xor S(D-x)\ne h$, and $S(D)\xor S(D-e)<16$ for every edge $e$ of $D$.
+\item In every shared tree, the distances satisfy $\operatorname{dist}(x,y_j)\ge4$ and $\operatorname{dist}(y_i,y_j)\ge8$ for $i\ne j$. At $q=3$ the distance from $y_1$ to $y_2$ equals eight for both labels.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$h$ & $q=0$ & $q=1$ & $q=2$ & $q=3$\\
+\midrule
+4 & $8,9,12,{-}$ & $10,14,{-},12$ & $15,{-},8,13$ & $-,13,8,10$\\
+8 & $14,7,6,{-}$ & $13,7,{-},5$ & $4,{-},6,13$ & $-,5,4,5$\\
+\bottomrule
+\end{tabular}\par
+{\small\color{slate}Each cell lists $t_0,t_1,t_2,t_3$. A dash denotes an absent mark.}
+\end{center}
+
+\lead{Finite verification.} Compute $S$ by the recurrence on page 2, combining components by XOR. Starting with rule 1, apply rule 2 until no new vertex sets occur. Check items 1--4 as the sets are generated. For item 5, count edges on the unique paths between marks.
+
+The vertex-set checker tests 640 tree edges, 24 exit marks, 9,728 remnants counted separately by row, and 164,218 moves in them. A separate checker groups the remnants into 6,957 rooted isomorphism types summed over rows. Both reproduce the table. \sq
+
+\newpage
+\main{04 \quad CONSTRUCTION}{Attaching the trees}
+For the prepared source, use the posts $A_v,B_v$ and the external edges $B_u A_v$ on page 1. There is no edge between posts of the same site. Each copy below uses fresh vertices. An edge joining a post to a tree is a \emph{spoke}. Use the following lists, counting each occurrence separately.
+\[
+ J_4=(3,9,11,11,14,15),\qquad J_8=(3,12,12,14,15,15).
+\]
+\begin{center}
+\begin{tabular}{llcl}
+\toprule
+Role & Tree & Copies & Spokes per copy\\
+\midrule
+Private entrance & $T_{h,q},\ q\in U_h$ & 3 per index & $A_vx$\\
+Shared & $T_{h,q},\ q\in\lo$ & 2 per index & $A_vx$ and the three $B_vy_j$\\
+Private exit & $T_{h,t},\ t\in J_h$ & 1 per occurrence & $B_vx$ only\\
+\bottomrule
+\end{tabular}
+\end{center}
+A private exit copy uses only $x$, even at $t=3$. At $s$ omit $A_s$, its spokes and the private entrance copies. At other sites the three rows contribute 24, 8 and 6 disjoint copies. Each row present has even size, so its intact trees of value $z$ have XOR zero in isolation.
+
+\boxtext{\lead{Availability of exits.} For $t\in U_h$, count its occurrences $p_h(t)$ in $J_h$ and the number $r_h(t)$ of distinct shared indices supplying offset $t$ on page 4. Comparing the lists with that table gives $p_h(t)+r_h(t)\ge2$ in all 16 cases. Thus a reply of offset $t$ can avoid any one private exit copy or any one shared index.}
+
+At label 4, offset 9 is available on one private copy and at shared index 0. If either is attacked, use the other. The lone private copy of index 3 supplies the missing joint reply on page 8.
+
+\sub{Regular positions}
+Write $\AB,\BB,\AAa,\OO$ for the four patterns of surviving posts. Set aside each tree component that has lost every link to a post. It plays independently. The remaining posts, external edges and attached components form the \emph{core}. Retain the identity and role of each copy.
+
+The starting site can only be $\BB$ or $\OO$. A core is \emph{regular} if there is at most one $\BB$ site and every site meets its condition below.
+
+\lead{Both posts.} All prescribed copies and spokes are intact.
+
+\lead{Exit only.} All shared and private exit copies are intact with their exit spokes. At an ordinary site an external move removing $A$ from $\AB$ releases the 24 private entrance trees. Their values cancel.
+
+\lead{Entrance only.} Only private entrance and shared copies can remain. At each index $q$, all but at most one of its copies are intact with their entrance spokes. An exception is missing or consists of a remnant $D\in\mcR_{h,q}$ attached through $x$. A missing copy uses the allowance. Different indices may have simultaneous exceptions.
+
+\lead{Neither post.} No tree component remains attached.
+
+\newpage
+\main{05 \quad VALUE IDENTITY}{Restricted play and the ordinary forest}
+Allow only external moves from a $\BB$ site to an $\AB$ site. The old site empties and the new one becomes $\BB$. This game depends only on posts and external edges. We evaluate its Grundy value $g$ on regular cores. If there is no $\BB$ site, no move is possible and $g=0$. Otherwise the unique $\BB$ site offers at most two moves by the source outdegree bound. Thus $g\le2$ by mex. An $\AAa$ site can never participate in a restricted move, so deleting it leaves $g$ unchanged.
+
+Initially the restricted game is Geography on the prepared source. Each visited vertex has lost its entrance, the token vertex alone retains just its exit, and each unvisited vertex has both posts. A restricted move follows an arc to an unvisited vertex and preserves this description, so induction gives the same game tree.
+
+
+\sub{The value formula}
+For a core $C$, let $P$ be the forest obtained by deleting every post. Write $H$ for the XOR of the labels $h(v)$ at the $\AAa$ sites, taking an empty XOR to be zero.
+
+\boxtext{\lead{Proposition.} Every regular core satisfies
+\[
+                  S(C)= F = g \xor S(P) \xor H.
+\]
+For a position containing independent pieces outside the core, XOR in their ordinary values as well.}
+
+In a regular core, all components of $P$ are intact copies or remnants from the tree lemma. Thus $S(P)<16$ and $F<16$. At an $\AB$ or $\BB$ site the intact trees cancel. Only $\AAa$ sites can contribute to $S(P)$.
+
+\lead{Induction.} Use strong induction on the number of vertices of $C$. The empty core has value zero. Since pieces already set aside are independent, it suffices to consider moves in $C$ alone. A move or a pair of moves ending in regularity leaves a smaller core. At that endpoint the induction hypothesis and the sum rule evaluate the result.
+
+\lead{Accounting for detached pieces.} When comparing with the original position, retain all newly detached pieces in the forest total. Indeed, the forest left after deleting posts from the entire resulting graph is precisely the new core forest together with those pieces. This counts each piece once. An external move then leaves the forest term unchanged. A spoke deletes only its marked vertex from the forest. A tree move deletes the two endpoints of its edge.
+
+
+\sub{What mex requires}
+We must reach every target below $F$ in one move and exclude $F$ itself. To exclude a particular option, it suffices to give a reply of value $F$. Indeed, no position has the same value as one of its options. This argument applies even if the first move leaves the class of regular cores.
+
+\newpage
+\main{06 \quad VALUE IDENTITY}{Reaching smaller values}
+
+Fix $0\le t<F$ and set $\delta=F\xor t$.
+
+\lead{Different blocks, $\delta\ge4$.} There must be an $\AAa$ site, since otherwise $S(P)=H=0$ and $F=g<4$. Choose any such site with label $h$. Take the entrance spoke of an intact copy with index $q=h\xor\delta$. Since $0\le t<F<16$, we have $4\le\delta<16$, so $q\in\lo\cup U_h$. Each index has at least two copies and at most one exception. The site empties, $g$ stays fixed, $H$ changes by $h$ and the forest changes by $q$. The new value is $F\xor h\xor q=t$.
+
+\lead{Same block, $\delta<4$.} Consider the auxiliary game in which a player moves either in the restricted game or in ordinary Arc Kayles on $P$. The two games here are independent. Their sum has value $g\xor S(P)=F\xor H$. Since the two lowest bits of $H$ vanish and $t,F$ agree in all higher bits,
+\[
+                         t\xor H < F\xor H .
+\]
+By mex the sum has a move to $t\xor H$. A restricted move works directly in $C$, preserving $H$ and the forest total. A forest witness changes $S(P)$ by $(F\xor H)\xor(t\xor H)=\delta<4$, so item 2 of the tree lemma forces it to lie in a remnant. The closure rule keeps the position regular. If $x$ disappears, the same copy changes from a remnant to a missing copy, using no new allowance. Both $g$ and $H$ stay fixed in this case. Either move therefore gives $t$ in actual play. This use of mex concerns only the two independent games. The induction hypothesis evaluates the smaller core after the chosen move.
+
+
+\sub{Excluding the old value}
+For each move, either evaluate the resulting regular position and find a different value, or reply to a regular position of value $F$. Write $\ell=g\xor g'\in\lo$ for the change in restricted value. When there is a reply, evaluate $g'$ \emph{after the reply}, even if the intermediate position is regular. The final posts determine $g'$ independently of which spoke of the required kind we choose.
+
+\sub{External edges}
+
+\lead{Restricted move.} Only $g$ changes, and its own mex excludes the old value.
+
+\lead{Move into $\AAa$ at $v$.} Removing the entrance changes $H$ by $h(v)$. If the source $u$ was $\AB$, it becomes $\AAa$ and also contributes $h(u)$. Otherwise it empties. The forest total is fixed. Since adjacent labels are 4 and 8, the change in $H$ is 4, 8 or 12. None cancels $\ell$.
+
+\lead{Move from $\AB$ to $\AB$.} Playing $B_u A_v$ leaves $\AAa$ at $u$ and $\BB$ at $v$. Answer at $B_v$ with an exit spoke of offset $h(u)\xor\ell\in U_{h(v)}$. The site $v$ empties and regularity returns. The total change is $\ell\xor h(u)\xor(h(u)\xor\ell)=0$.
+
+
+If a $\BB$ site already existed elsewhere, the first move in this last case creates a second one. The reply removes the new one, so the induction hypothesis applies at the endpoint.
+
+\newpage
+\setlength{\parskip}{4.5pt}
+
+\main{07 \quad VALUE IDENTITY}{Spokes and internal edges}
+At a site with a surviving exit and label $h$, the exit offsets available in intact trees are the members of $U_h$ and the extra offset 3. All terms below measure changes by XOR, counting detached pieces as on page 6.
+
+\sub{Spokes}
+\lead{Exit spoke at $\AB$.} An exit of offset $d$ leaves $\AAa$. A hit on a private exit leaves all entrance copies intact. A hit on a shared copy leaves an allowed $x$-component. The change $d\xor h\xor\ell$ is nonzero because $d\notin\blk{h}$.
+
+\lead{Exit spoke at $\BB$.} The unique $\BB$ site empties, so $g^\prime=0$ and $\ell=g$. Here the source outdegree bound is essential. It gives $g\le2$, so $d\xor g\ne0$ even for $d=3$. The weaker bound $g<4$ would allow cancellation.
+
+\lead{Entrance spoke at $\AB$.} Consume $B$ in reply. For a private entrance of index $q$, choose an exit of offset $q\xor\ell\in U_h$ in another copy. For a shared copy of index $q$ there are two cases.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item If $\ell\ne q\xor3$, take $By_\ell$ in that same copy. The distinct mark survives the deletion of $x$. The joint forest offset is $\ell$ by item 3 of the tree lemma.
+\item If $\ell=q\xor3$, take $Bx$ in the private exit copy of $T_{h,3}$. Regularity at $\AB$ made it intact, and $Ax$ hit a separate tree. The combined offset is $q\xor3=\ell$.
+\end{itemize}
+In every case the site empties, $H$ is unchanged and the forest offset cancels $\ell$.
+
+\lead{Entrance spoke at $\AAa$.} The site empties with $g$ fixed. The change is $h\xor q$ for an intact copy or $h\xor S(D)\xor S(D-x)$ for a remnant. Neither is zero by the tree lemma.
+
+\sub{Internal edge of offset $d$}
+\lead{At $\BB$ or $\AB$.} Here $d\in U_h$. Answer at $B$ with offset $d\xor\ell$ at $\BB$, or $d\xor h\xor\ell$ at $\AB$. Both belong to $U_h$. Use an untouched copy, avoiding the attacked shared index if any. Page 5 guarantees this choice. Avoiding the index matters only at $\AB$, since at $\BB$ the site empties.
+
+At $\AB$ the site becomes $\AAa$. All private exit trees detach. Among entrance-bearing copies the attack and reply can leave at most two exceptions, each missing or allowed by the first remnant rule. They have different indices because the reply avoids the attacked shared index and private entrance indices lie outside $\lo$. Thus regularity returns. The combined forest offset equals $\ell$ at $\BB$ and $h\xor\ell$ at $\AB$, cancelling all other changes.
+
+\lead{At $\AAa$.} If $d<4$, closure gives regularity and the change is $d\ne0$ by ordinary mex. Otherwise $4\le d<16$, so $q=h\xor d\in\lo\cup U_h$. Reply with an intact entrance spoke of index $q$. If the hit was in an intact copy, $q\in U_h$. Of three private entrance copies at $q$, at most one was already exceptional and at most one was just hit. A hit inside a remnant uses no further copy, so even a shared index still has an intact copy. The site empties with $g$ fixed and $h\xor d\xor q=0$.
+
+This exhausts the core moves. The proposition follows by mex. Initially $S(P)=H=0$, so $S(C)=g$ for the prepared source. Page 3 gives the same value for the normalized source. \sq
+
+\newpage
+\setlength{\parskip}{5pt}
+
+\main{08 \quad GRAPH STRUCTURE}{Planarity, bipartition and girth}
+\lead{One shared copy.} Draw the tree in a disk with all vertices on its boundary, possible by adding leaves one at a time. In the complementary disk on the sphere add $B$ with spokes to every vertex. Keep only the three specified spokes and, temporarily, $Bx$. Choose a face at $Bx$, insert $A$ in that face with edge $Ax$, and remove $Bx$. Thus the two posts lie on a common face. The copy can be drawn in a disk with the posts on its boundary.
+
+\lead{One site.} Place the shared copies in disjoint strips running between the two posts, as in a bundle of parallel edges. The private copies need only one sector each at their post. The two posts remain accessible on the outer face. At the start only one post is needed.
+
+\lead{The whole graph.} Use a planar drawing of the prepared source, with separate parallel curves for opposite arcs if needed. In the cyclic order at a vertex of total degree at most three, the incoming arcs form a single consecutive group and so do the outgoing arcs. Replace each vertex in a small disk by its site. Connect incoming curves to $A$ and outgoing curves to $B$, keeping their orders. Disjoint corridors along the original arcs finish the drawing. The constructor needs no drawing as input. \sq
+
+\sub{A bipartition of the whole graph}
+Give each post at a site the color of the corresponding Geography vertex. Every external edge joins opposite colors. In each tree put $x$ opposite the color of the local posts and extend by alternating colors. Every $y_j$ has the color of $x$ by the tree lemma, so every spoke also joins opposite colors. \sq
+
+\sub{Every shortest cycle has length ten}
+The external graph is a forest by page 3, so any cycle must enter a tree. A private tree has only one spoke and lies on no cycle. Each passage through a shared tree uses two spokes. A passage returning to the same post must use two exit marks at $B$. Their distance in the tree is at least eight by item 5 of the tree lemma, giving at least ten edges with the spokes.
+
+Otherwise each passage runs between the two posts of a site. It uses at least six edges because $x$ is at distance at least four from every exit mark. One such passage cannot close a cycle using only external edges. Along each external edge both the kind of post and its site label change. Thus an external path starting at $A_v$ and ending at a $B$ post ends at the opposite label. In particular, it cannot end at $B_v$. Two or more passages give at least twelve edges.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,vertex/.style={circle,minimum size=.59cm,inner sep=0pt,draw=navy,fill=white,text=navy,font=\small\sffamily}]
+\foreach \i/\v in {0/28,1/27,2/26,3/25,4/24,5/30,6/31,7/32,8/33}{
+ \node[vertex] (c\i) at (1.21*\i,0) {\v};
+}
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,7}{\draw[thick,navy] (c\i)--(c\j);}
+\node[vertex,fill=pale,draw=teal] (post) at (4.84,1.08) {$B$};
+\draw[teal,line width=1.4pt] (c0)--(post)--(c8);
+\node[left,text=teal] at (c0.west) {$y_1$};
+\node[right,text=teal] at (c8.east) {$y_2$};
+\end{tikzpicture}\par
+{\small\color{slate}A ten-cycle in a shared copy of $T_{4,3}$. Numbers are the vertex indices on page 11.}
+\end{center}
+At either label, every site including the start has a shared copy with $q=3$. The path from $y_1$ to $y_2$ in that copy has exactly eight edges. Its two spokes complete a ten-cycle. Hence the girth is exactly ten. \sq
+
+\newpage
+\setlength{\parskip}{3.8pt}
+\main{09 \quad COMPLEXITY}{Degree, size and the exact bounds}
+Each site is connected through its shared trees. Weak connectivity of the source gives connectivity of the output. Distinct arcs give distinct post pairs and the copies are disjoint, so the graph is simple.
+
+\lead{Degrees.} At $A$ there are $3\cdot8+2\cdot4=32$ spokes. At $B$ there are $2\cdot4\cdot3+6=30$. Each post carries at most two external edges. Each tree vertex has degree at most four including its possible spoke, by counting children, parent and mark on page 11.
+
+\lead{Degeneracy.} A graph is $k$-degenerate if every nonempty subgraph has a vertex of degree at most $k$. Repeatedly remove a leaf or isolated vertex of the remaining tree forest. Each has at most one further neighbor at a post. The remaining posts form a forest. This gives 2-degeneracy, and the ten-cycle on page 9 shows that the degeneracy is exactly two.
+
+\sub{Making the maximum degree exactly 34}
+An indegree-two vertex gives an entrance post of degree 34. Otherwise the maximum degree would be 33, or 30 for a single site. Since the start has indegree zero, in this case there are fewer arcs than vertices. Choose any sink $v$. Before attaching trees, append fresh $a,b$ and the arcs shown below.
+
+\begin{center}
+\begin{tikzpicture}[v/.style={circle,draw=navy,thick,fill=white,minimum size=21pt,inner sep=1pt},ar/.style={->,>=stealth,thick,color=navy}]
+\node[v] (v) at (0,0) {$v$};
+\node[v,fill=pale] (a) at (2.0,0) {$a$};
+\node[v,fill=pale] (b) at (4.0,0) {$b$};
+\draw[ar] (v)--(a);
+\draw[ar] (a) to[bend left=23] (b);
+\draw[ar,teal] (b) to[bend left=23] (a);
+\node[right,text=slate,font=\small\sffamily] at (4.75,0) {On reaching $b$, the return to $a$ is illegal.};
+\end{tikzpicture}
+\end{center}
+From $v$, even if it is the start, the two moves $v\to a\to b$ are forced. The values at $b,a,v$ are $0,1,0$ respectively, so the value at $v$ is unchanged. Only $v$ gives access to the new vertices. Backward induction preserves the initial value. The return arc gives $a$ indegree two. Its external edge is covered by the proposition. The extension preserves the source bounds, planarity and bipartition. Its external edges $B_vA_a,B_aA_b,B_bA_a$ form a two-edge path and a single edge. The previously isolated $B_v$ is the only old post involved. Thus the external graph remains a forest. Apply the same construction to this extended source.
+
+\sub{Size and complexity}
+Let $N$ be the final number of sites. If a subdivision was needed, its original head still has indegree two, so the extension is unnecessary. Thus $N\le\max\{\lfloor 3n/2\rfloor,n+2\}$ for $n$ normalized vertices. Counting the vertices of each copy and the posts gives
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Vertices per site & $h=4$ & $h=8$\\
+\midrule
+Start & 456 & 447\\
+Other vertex & 937 & 1,066\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two labelings give $903+2003(N-1)=2003N-1100$ vertices together. The smaller output has at most $\lfloor2003N/2\rfloor-550$ vertices. Both can be built in linear time with adjacency lists. This proves hardness under either set of bounds.
+
+For membership, check the graph restrictions in polynomial time, then search depth first. Each move removes two vertices, so storing one branch and its remaining choices takes polynomial space. This proves the theorem. \sq
+
+\newpage
+\main{10 \quad APPENDIX}{The complete tree certificate}
+Each line lists the parents of vertices $1,\ldots,n-1$ in order. Vertex 0 has no parent. For each index $q$, take a fresh copy of the indicated list and use the stated marks. The symbol $-1$ means that the mark is absent. A private exit copy uses only $x$ from its row.
+
+\newcommand{\plist}[2]{\noindent\makebox[1.8em][l]{\sffamily\bfseries\color{teal}#1}\texttt{#2}\par}
+{\fontsize{7.6}{10}\selectfont\setlength{\parskip}{2.8pt}
+\plist{A}{0 0 2 3 4 0 6 7 8 0 10 11 12 13 14 15 15 17 18 19}
+\plist{B}{0 1 0 3 4 5 0 7 8 9 10 11 12 13 14 15 15 17}
+\plist{C}{0 0 2 3 4 5 5 7 5 9 10 11 9 13 14 14 16 9 18 19 20 21 21 23}
+\plist{D}{0 0 2 3 4 5 5 7 5 9 10 11 9 13 14 14 16 9 18 19 20 21 21 23 2 6}
+\plist{E}{0 0 2 3 4 5 6 7 7 9 10 11 12 13 14 15 14 17 18 19 20 0 22 23 24 24 26 27 26 29 30 31 31 33 34 35 36 37 38 39}
+\plist{F}{0 1 2 3 4 5 5 7 8 9 10 11 12 13 14 14 16 17 18 19 0 21 21 23 23 25 25 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41}
+\plist{G}{0 1 1 3 0 5 5 7 8 9 10 11 12 13 14 0 16 17 18 19 20 21 21 23 19 25 25 27 28 29 30 31}
+\plist{H}{0 0 2 3 4 5 6 7 6 9 10 11 12 13 0 15 16 17 18 18 20 21 22 23 24 25 26 27 28 24 30 31 32 33 34 35 36 37 38}
+\plist{I}{0 1 2 3 4 5 5 7 8 9 4 11 12 13 13 15 0 17 18 19 17 21 22 23 24 22 26 27 28 29 30 29 32 33}
+\plist{J}{0 0 2 0 4 4 6 7 8 9 10 11 12 13 14 0 16 17 17 19 16 21 22 23 21 25 26 27 28 29 30 31}
+\plist{K}{0 1 2 3 4 2 6 7 8 9 8 11 12 13 14 15 16 17 18 19 20 21 0 23 24 25 25 27 28 29 30 28 32 33 34 35 36}
+\plist{L}{0 1 2 3 4 4 6 7 8 9 10 11 12 11 14 15 0 17 18 19 19 21 22 23 24 22 26 27 27 29 30 31 32 33}
+}
+\sub{Trees for private entrances}
+\begin{center}\small
+\begin{tabular}{lcccccccc}
+\toprule
+$h=4$, index $q$ & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15\\
+List & A & B & B & A & A & B & A & B\\
+$x$ & 10 & 15 & 17 & 14 & 19 & 1 & 20 & 14\\
+\midrule
+$h=8$, index $q$ & 4 & 5 & 6 & 7 & 12 & 13 & 14 & 15\\
+List & C & D & C & D & C & C & C & D\\
+$x$ & 1 & 0 & 11 & 11 & 2 & 0 & 4 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Trees for shared copies}
+\begin{center}\small
+\begin{tabular}{cccccccc}
+\toprule
+$h$ & $q$ & List & $x$ & $y_0$ & $y_1$ & $y_2$ & $y_3$\\
+\midrule
+4 & 0 & E & 21 & 40 & 31 & 1 & -1\\
+4 & 1 & F & 20 & 41 & 22 & -1 & 31\\
+4 & 2 & G & 15 & 21 & -1 & 2 & 31\\
+4 & 3 & H & 14 & -1 & 28 & 33 & 20\\
+\midrule
+8 & 0 & I & 2 & 18 & 9 & 32 & -1\\
+8 & 1 & J & 18 & 29 & 13 & -1 & 4\\
+8 & 2 & K & 0 & 7 & -1 & 26 & 17\\
+8 & 3 & L & 1 & -1 & 5 & 19 & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Reproduction.} Each row of \texttt{trees.txt} contains $h,q,n,x$, the four $y$ slots if $q<4$, then the $n-1$ parents. The package includes a table comparison, two tree checkers and a graph constructor.
+
+\newpage
+\setlength{\parskip}{3pt}
+\main{11 \quad EXAMPLES AND SOURCES}{Two replies on a four-site path}
+Take the route $s\to u\to v\to w$ from page 1. Assign labels $4,8,4,8$ as on page 2. No subdivision is needed. Under restricted play the three moves are forced, so $g=1$. Initially all forest contributions cancel and $H=0$. Hence $F=1$.
+
+\lead{A premature move.} The first player instead takes the middle edge $B_u A_v$. Now $u$ has only an entrance, and $s$ and $v$ both have only exits. The position falls outside the induction. Plan to consume $B_v$. This will leave no restricted move at $s$, so $g'=0$ and $\ell=1$. The required exit offset at $v$ is
+\[
+                     h(u)\xor\ell=8\xor1=9.
+\]
+At label 4 the table on page 4 gives offset 9 at $(q,j)=(0,1)$. Use $B_vy_1$ in a shared copy of $T_{4,0}$, where $y_1$ is vertex 31. The private exit copy $T_{4,9}$ with $x=15$ works as well.
+
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+Position & $s$ & $u$ & $v$ & $w$ & $g$ & $H$ & Forest total\\
+\midrule
+Initial & $\BB$ & $\AB$ & $\AB$ & $\AB$ & 1 & 0 & 0\\
+After the middle edge & $\BB$ & $\AAa$ & $\BB$ & $\AB$ & --- & 8 & 0\\
+After the reply & $\BB$ & $\AAa$ & $\OO$ & $\AB$ & 0 & 8 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+The forest total includes newly detached pieces. After the reply the value is $0\xor8\xor9=1$. Consequently the position after the middle edge cannot have value 1.
+
+
+\sub{When the joint mark is absent}
+Start again. This time choose $A_ux$ in a shared copy of $T_{8,2}$. Consuming $B_u$ in reply will leave no restricted move at $s$, so $g'=0$ and $\ell=1$. The copy has no $y_1$ because $2\xor3=1$.
+
+Use $B_ux$ in a separate private exit copy of $T_{8,3}$. The entrance took vertex 0 in list K, and the exit takes vertex 1 in list L. The offsets are 2 and 3. Their XOR is 1, $H$ stays zero, and the value after the reply is again 1.
+
+\sub{Scope of verification}
+{\small The tree lemma uses finite computations. Tests on small graphs supplement the general argument. Claude also checked the combined proof in version 2.1, including the optional step on page 10, with separately written programs and found no error. Reference [6] formalizes the Geography hardness premise in Lean. The Arc Kayles proof has yet to receive formal verification or human peer review.\par}
+
+\sub{References}
+
+{\small
+[1] \'{E}douard Bonnet. \emph{Arc Kayles is PSPACE-complete}. \href{https://arxiv.org/abs/2609.23777}{arXiv:2609.23777}, version 2, 27 October 2026.
+
+[2] Craig Tennenhouse and Kanae Yoshiwatari. \emph{Planar PArcK is PSPACE-complete}. \href{https://arxiv.org/abs/2611.20138}{arXiv:2611.20138}, 15 November 2026.
+
+[3] David Lichtenstein and Michael Sipser. \emph{GO Is Polynomial-Space Hard}. Journal of the ACM 27(2), 393--401, 1980. \href{https://doi.org/10.1145/322186.322201}{doi:10.1145/322186.322201}.
+
+[4] Mark Steere. \emph{A reduction from directed Geography to planar Node Kayles}. Version 1.5, 16 December 2026.
+
+[5] Mark Steere. \emph{Planar Arc Kayles}. Version 1.0, 20 December 2026. \href{https://github.com/MarkSteere/Planar_Arc_Kayles/releases/tag/v1.0}{Release v1.0}.
+
+[6] Mark Steere, GPT-6.3 Astra and Claude Fable 5.2. \emph{PSPACE-hardness of directed Geography on planar bipartite graphs of maximum total degree three}. Lax Archive, \href{https://laxarchive.org/lax-512824/}{lax-512824}, 18 December 2026.\par}
+\end{document}
