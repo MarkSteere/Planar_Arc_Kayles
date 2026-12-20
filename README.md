@@ -1,5 +1,33 @@
 # Planar Arc Kayles
 
+Mark Steere (with AI assistance)
+
+This repository holds two papers on the complexity of the game Arc Kayles.  Version 2.1.1 strengthens the result of version 1.0.  Each paper comes with its checking programs.
+
+## Version 2.1.1
+
+*Planar Bipartite Arc Kayles*, 20 December 2026.
+
+**Theorem.**  Deciding the winner of impartial, normal-play Arc Kayles is PSPACE-complete on connected simple planar bipartite graphs of girth at least ten, maximum degree at most 34 and degeneracy at most two.  The result also holds with all three bounds attained simultaneously.
+
+All files of this version are in the folder [v2.1.1](v2.1.1).  The [README](v2.1.1/README.md) of that folder explains how to run the programs.  The paper is [Planar_Bipartite_Arc_Kayles.pdf](v2.1.1/Planar_Bipartite_Arc_Kayles.pdf).  The release is [v2.1.1](https://github.com/MarkSteere/Planar_Arc_Kayles/releases/tag/v2.1.1).
+
+## Version 1.0
+
+*Planar Arc Kayles*, 20 December 2026.
+
+**Theorem.**  Deciding the winner of impartial, normal-play Arc Kayles is PSPACE-complete even on connected simple planar graphs of maximum degree at most 50 that are 2-degenerate.
+
+The files of this version are at the top level of the repository.  The paper is [Planar_Arc_Kayles.pdf](Planar_Arc_Kayles.pdf).  The release is [v1.0](https://github.com/MarkSteere/Planar_Arc_Kayles/releases/tag/v1.0).
+
+The folder [claude_audit](claude_audit) holds an audit of version 1.0 by Claude, an AI model made by Anthropic.  The audit does not cover version 2.1.1.
+
+The README of version 1.0 follows, unchanged.
+
+---
+
+# Planar Arc Kayles
+
 Mark Steere (with AI assistance) · Version 1.0 · 20 December 2026
 
 The preprint gives a value-preserving reduction from directed vertex Geography to impartial, normal-play Arc Kayles. The output is a connected simple planar graph of maximum degree at most 50 and degeneracy at most two. The hardness proof uses the Lichtenstein–Sipser corollary on page 396 of *GO Is Polynomial-Space Hard* (1980).
