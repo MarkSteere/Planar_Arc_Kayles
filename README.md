@@ -2,7 +2,7 @@
 
 Mark Steere (with AI assistance)
 
-This repository holds two papers on the complexity of the game Arc Kayles.  Version 2.1.1 strengthens the result of version 1.0.  Each paper comes with its checking programs.
+This repository holds two papers on the complexity of the game Arc Kayles and a Lean 4 proof.  Version 2.1.1 strengthens the result of version 1.0.  Each paper comes with its checking programs.  The Lean proof formalizes the theorem of version 2.1.1.
 
 ## Version 2.1.1
 
@@ -11,6 +11,14 @@ This repository holds two papers on the complexity of the game Arc Kayles.  Vers
 **Theorem.**  Deciding the winner of impartial, normal-play Arc Kayles is PSPACE-complete on connected simple planar bipartite graphs of girth at least ten, maximum degree at most 34 and degeneracy at most two.  The result also holds with all three bounds attained simultaneously.
 
 All files of this version are in the folder [v2.1.1](v2.1.1).  The [README](v2.1.1/README.md) of that folder explains how to run the programs.  The paper is [Planar_Bipartite_Arc_Kayles.pdf](v2.1.1/Planar_Bipartite_Arc_Kayles.pdf).  The release is [v2.1.1](https://github.com/MarkSteere/Planar_Arc_Kayles/releases/tag/v2.1.1).
+
+## Lean proof
+
+A Lean 4 formalization of the theorem of version 2.1.1, added on 26 December 2026.
+
+Lean checks the theorem in its promise form.  The input is guaranteed to be a graph of the class.  The proof makes no claim about recognizing the class on arbitrary inputs.  For the final theorem, Lean reports only the three standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
+
+All files of the Lean proof are in the folder [lean](lean).  The [README](lean/README.md) of that folder gives the exact statement, the build commands, the verification record, and the license of the Lean code.  The release is [lean-v1.0](https://github.com/MarkSteere/Planar_Arc_Kayles/releases/tag/lean-v1.0).
 
 ## Version 1.0
 
