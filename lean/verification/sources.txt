@@ -1,0 +1,3 @@
+412 upstream files verified against the recorded digests after reversing two proof references and their notices.
+Root PAK reaches 582 bundled modules including the root.
+Local proof source scan passed.

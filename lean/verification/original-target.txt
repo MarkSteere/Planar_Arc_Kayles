@@ -1,0 +1,4 @@
+reduction : reductionStatement
+promised : promiseStatement
+'PAK.Original7.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PAK.Original7.promised' depends on axioms: [propext, Classical.choice, Quot.sound]

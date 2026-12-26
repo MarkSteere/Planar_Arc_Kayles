@@ -1,0 +1,23 @@
+name = "PlanarArcKayles"
+version = "0.7.0"
+defaultTargets = ["PAK"]
+
+[leanOptions]
+autoImplicit = false
+Elab.async = false
+
+[[lean_lib]]
+name = "SupportingProofs"
+roots = ["Lax366914", "Lax366914Proofs", "Lax429075", "Lax429075Proofs", "Lax434930", "Lax434930Proofs", "Lax512824", "Lax512824Proofs", "Lax68", "Lax783278", "Lax783278Proofs"]
+globs = ["Lax366914.+", "Lax366914Proofs.+", "Lax429075.+", "Lax429075Proofs.+", "Lax434930.+", "Lax434930Proofs.+", "Lax512824.+", "Lax512824Proofs.+", "Lax68.+", "Lax783278.+", "Lax783278Proofs.+"]
+
+[[lean_lib]]
+name = "PAK"
+roots = ["PAK"]
+globs = ["PAK", "PAK.+"]
+leanOptions = { warningAsError = true }
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"

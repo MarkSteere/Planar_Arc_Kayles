@@ -1,0 +1,3 @@
+def PAK.CheckStatement.statement : Prop :=
+arcKayles ∈ PSPACE ∧ hardOn bounded ∧ hardOn exact
+'PAK.CheckStatement.paper' depends on axioms: [propext, Classical.choice, Quot.sound]

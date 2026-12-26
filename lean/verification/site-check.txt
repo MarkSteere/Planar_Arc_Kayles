@@ -1,0 +1,6 @@
+label kind vertices edges other-vertex/edge tests disjoint-endpoint edge pairs
+PASS 4 ordinary 937 959 896665 457326
+PASS 4 start 456 471 213834 109706
+PASS 8 ordinary 1066 1088 1157632 588998
+PASS 8 start 447 462 205590 105487
+Total checks by kind 2473721 1261517

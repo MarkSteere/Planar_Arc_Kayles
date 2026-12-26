@@ -1,0 +1,32 @@
+--- a/Lax429075Proofs/Tseitin.lean
++++ b/Lax429075Proofs/Tseitin.lean
+@@ -1,3 +1,4 @@
++-- Modified for Planar Arc Kayles on 26 December 2026. The Tseitin proof now uses the proved gate_correct lemma.
+ import Lax429075.GateCorrect
+ import Lax429075.TseitinCorrect
+ import Mathlib.Tactic
+@@ -51,7 +52,7 @@
+   have h (ρ : Assignment) : eval (Tseitin.encode C) ρ = check C ρ := by
+     unfold Tseitin.encode
+     rw [eval_append, eval_flatMap]
+-    simp_rw [GateCorrect.correct]
++    simp_rw [gate_correct]
+     simp [eval, Literal.eval, positive, check]
+   simp only [CNF.Satisfiable, Circuits.Satisfiable, h]
+ 
+--- a/Lax783278Proofs/QuantifiedCNF.lean
++++ b/Lax783278Proofs/QuantifiedCNF.lean
+@@ -1,3 +1,4 @@
++-- Modified for Planar Arc Kayles on 26 December 2026. The CNF proof now uses the proved Lax429075Proofs.gate_correct lemma.
+ import Lax783278Proofs.QuantifiedSizes
+ import Lax429075Proofs.CircuitExtension
+ import Lax429075Proofs.Tseitin
+@@ -41,7 +42,7 @@
+       Lax429075Proofs.CircuitBuilder.Satisfies start
+         (Lax429075Proofs.CircuitBuilder.compile start e).gates a := by
+   rw [fragmentCNF, Lax429075Proofs.eval_append, Lax429075Proofs.eval_flatMap]
+-  simp only [Bool.and_eq_true, List.all_eq_true, GateCorrect.correct]
++  simp only [Bool.and_eq_true, List.all_eq_true, Lax429075Proofs.gate_correct]
+   simp [CNF.eval, CNF.Literal.eval, Tseitin.positive,
+     Lax429075Proofs.CircuitBuilder.Satisfies, Prod.forall]
+ 

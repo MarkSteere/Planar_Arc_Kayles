@@ -1,0 +1,19 @@
+leanchecker -v Lax429075Proofs.Tseitin
+replaying Lax429075Proofs.Tseitin
+exit 0
+
+leanchecker -v Lax783278Proofs.QuantifiedCNF
+replaying Lax783278Proofs.QuantifiedCNF
+exit 0
+
+leanchecker -v Lax512824Proofs.GeographyHard
+replaying Lax512824Proofs.GeographyHard
+exit 0
+
+leanchecker -v PAK.OneFunction
+replaying PAK.OneFunction
+exit 0
+
+leanchecker -v PAK.Completeness
+replaying PAK.Completeness
+exit 0

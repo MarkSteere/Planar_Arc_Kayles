@@ -1,0 +1,7 @@
+Read 582 project and upstream modules as data.
+The starting environment contains no PAK or Lax modules.
+Replaying 7201 declarations from 483 modules, including 4699 theorems.
+Selected project axioms, unsafe declarations and partial declarations are all zero.
+Kernel replay passed with identical theorem type for PAK.Completeness.promise
+Kernel replay passed with identical theorem type for PAK.Print.one_function
+Kernel replay passed with identical theorem type for PAK.Reduction.exact_board

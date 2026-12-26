@@ -1,0 +1,18 @@
+PAK.Completeness.promise : PAK.Target.promiseStatement
+PAK.Print.one_function : ∃ f,
+  Nonempty (Turing.TM2ComputableInPolyTime id id f) ∧
+    ∀ (D : Lax366914.Geography.Input),
+      Lax366914.Geography.Valid D →
+        ∃ H,
+          graphWord H = f (Lax366914.Geography.word D) ∧
+            PAK.Target.Exact H ∧
+              Lax783278.Grundy.value H.graph Finset.univ = Lax366914.Geography.value D ∧
+                (Lax366914.Geography.Winning D ↔ Lax783278.ArcKayles.Winning H.graph Finset.univ)
+'PAK.Completeness.promise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PAK.Print.one_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+PAK modules imported: 170. Local axiom declarations: 0.
+Public PAK theorems checked by Lean.collectAxioms: 897.
+No theorem checked uses axioms beyond propext, Classical.choice and Quot.sound.
+Imported Lax axiom declarations: 31 (31 in concept modules).
+Lax axiom declarations reached by the final theorem: 0.
+Modules reached by the final theorem: 162 PAK and 318 Lax, including 297 Lax proof modules.
